@@ -3,13 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="MarketMate AI is a smart marketing assistant for small businesses. Create a business profile, generate captions, plan a 7-day campaign, find customer groups, get offers and track results.">
+<meta name="theme-color" content="#1C2438">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MarketMate AI – smart marketing assistant for small businesses">
+<meta property="og:description" content="Plan, write and track marketing campaigns without an agency. Built for small business owners and marketers.">
 <title>MarketMate AI – marketing help for small businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF1F7;--card:#fff;--card2:#F6F8FC;--ink:#101828;--muted:#5B6678;--line:#E1E6EF;--blue:#3E8BFF;--blue2:#2468E8;--hi:rgba(255,255,255,.85);--sh:0 10px 30px rgba(40,70,130,.10);--glass:rgba(255,255,255,.7);
+:root{--bg:#EEF1F7;--card:#fff;--card2:#F6F8FC;--ink:#101828;--muted:#5B6678;--line:#E1E6EF;--blue:#3E8BFF;--blue2:#2468E8;--err:#C92A2A;--hi:rgba(255,255,255,.85);--sh:0 10px 30px rgba(40,70,130,.10);--glass:rgba(255,255,255,.7);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F1A;--card:#141B2B;--card2:#1B2438;--ink:#EEF2FA;--muted:#9AA7BD;--line:#26314A;--hi:rgba(255,255,255,.08);--sh:0 10px 30px rgba(0,0,0,.4);--glass:rgba(20,27,43,.7)}}
-:root[data-theme="dark"]{--bg:#0A0F1A;--card:#141B2B;--card2:#1B2438;--ink:#EEF2FA;--muted:#9AA7BD;--line:#26314A;--hi:rgba(255,255,255,.08);--sh:0 10px 30px rgba(0,0,0,.4);--glass:rgba(20,27,43,.7)}
+:root[data-theme="soft"]{--bg:#1C2438;--card:#252F48;--card2:#2E3A58;--ink:#EDF2FB;--muted:#AAB6CE;--line:#3A4766;--blue:#5AA2FF;--blue2:#2F6FE0;--err:#FF9498;--hi:rgba(255,255,255,.07);--sh:0 10px 30px rgba(8,12,24,.35);--glass:rgba(37,47,72,.72)}
+:root[data-theme="light"]{--bg:#EEF1F7;--card:#fff;--card2:#F6F8FC;--ink:#101828;--muted:#5B6678;--line:#E1E6EF;--blue:#3E8BFF;--blue2:#2468E8;--err:#C92A2A;--hi:rgba(255,255,255,.85);--sh:0 10px 30px rgba(40,70,130,.10);--glass:rgba(255,255,255,.7)}
+:root[data-theme="ocean"]{--bg:#12262B;--card:#1A333A;--card2:#214047;--ink:#E8F6F5;--muted:#9FC2C3;--line:#2C4D54;--blue:#2EC4B6;--blue2:#0F7A6B;--err:#FF9498;--hi:rgba(255,255,255,.07);--sh:0 10px 30px rgba(0,10,12,.35);--glass:rgba(26,51,58,.72)}
+:root[data-theme="dusk"]{--bg:#221A33;--card:#2D2342;--card2:#382C54;--ink:#F1EBFA;--muted:#B9A9D6;--line:#44365F;--blue:#A78BFA;--blue2:#7C5CE0;--err:#FF9498;--hi:rgba(255,255,255,.07);--sh:0 10px 30px rgba(10,5,20,.4);--glass:rgba(45,35,66,.72)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="soft"]):not([data-theme="ocean"]):not([data-theme="dusk"]){--bg:#0A0F1A;--card:#141B2B;--card2:#1B2438;--ink:#EEF2FA;--muted:#9AA7BD;--line:#26314A;--err:#FF9498;--hi:rgba(255,255,255,.08);--sh:0 10px 30px rgba(0,0,0,.4);--glass:rgba(20,27,43,.7)}}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 *,*::before,*::after{box-sizing:border-box}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -20,26 +31,31 @@ h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800}
 h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
 p{margin:0 0 1em;max-width:60ch}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-section{padding:48px 0}
+section{padding:44px 0}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;margin:10px 12px 0;border-radius:22px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:var(--sh)}
-.bar .in{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 10px 0 18px;max-width:1040px;margin:0 auto}
-.bar b{font-weight:800;font-size:1.1rem}
-.bar a{color:var(--muted);text-decoration:none;margin-right:16px;font-size:.95rem;font-weight:500}
-@media(max-width:620px){.bar a.l{display:none}}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font:600 1rem Figtree,sans-serif;color:#fff;text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#5AA2FF,var(--blue2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(36,104,232,.35);transition:transform .15s}
+.bar .in{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:10px;padding:0 10px 0 18px;max-width:1040px;margin:0 auto;flex-wrap:nowrap}
+.bar .in>b{font-weight:800;font-size:1.1rem;flex:none;white-space:nowrap}
+.nl{display:flex;align-items:center;gap:2px;min-width:0;flex:1;justify-content:center}
+.bar a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500}
+.bar a.l{margin:0;padding:8px 10px;border-radius:999px;white-space:nowrap}
+.bar a.l:hover{background:var(--card2);color:var(--ink)}
+.nu{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
+#who{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86rem;font-weight:600;color:var(--ink);background:var(--card2);padding:7px 12px;border-radius:999px;box-shadow:0 0 0 1px var(--line)}
+@media(max-width:960px){.bar a.l{display:none}}
+@media(max-width:700px){#who{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font:600 1rem Figtree,sans-serif;color:#fff;text-decoration:none;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 60%),var(--blue2);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(36,104,232,.35);transition:transform .15s}
 .btn:active{transform:scale(.96)}
 .btn.alt{background:var(--card2);color:var(--ink);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line)}
-.btn.sm{padding:8px 16px;font-size:.88rem}
+.btn.sm{padding:8px 14px;font-size:.86rem}
 .btn[disabled]{opacity:.65;cursor:wait}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .card{background:linear-gradient(180deg,var(--hi),transparent 60%),var(--card);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--sh),inset 0 1px 0 var(--hi)}
-.hero{padding:56px 0 8px}
+.hero{padding:48px 0 8px}
 .hero p{font-size:1.15rem;color:var(--muted)}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:34px}
 .pains .card{padding:16px 18px;border-radius:22px}
 .pains b{display:block}.pains span{color:var(--muted);font-size:.92rem}
-/* funnel */
 .fun{display:grid;gap:26px;grid-template-columns:1.1fr 1fr;align-items:start}
 @media(max-width:800px){.fun{grid-template-columns:1fr}}
 .stages{display:grid;gap:8px;justify-items:center}
@@ -52,42 +68,43 @@ section{padding:48px 0}
 #tool .wrap>.card{padding:22px 18px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
 .chip{flex:none;border:0;border-radius:999px;padding:10px 16px;background:var(--card2);color:var(--muted);font:600 .95rem Figtree,sans-serif;cursor:pointer;box-shadow:0 0 0 1px var(--line);transition:all .2s}
-.chip[aria-selected=true],.chip[aria-pressed=true]{background:linear-gradient(180deg,#5AA2FF,var(--blue2));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.chip[aria-selected=true],.chip[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 60%),var(--blue2);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .chip.done::after{content:" ✓"}
 .panel[hidden]{display:none}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+label,.flbl{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
 label small{font-weight:400;color:var(--muted)}
 input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card2);border:1.5px solid transparent;border-radius:18px;padding:12px 16px;box-shadow:0 0 0 1px var(--line)}
 input:focus,textarea:focus,select:focus{border-color:var(--blue);outline:0}
 textarea{min-height:76px;resize:vertical}
 input[type=range]{padding:0;height:34px;accent-color:var(--blue)}
-.pv{display:flex;gap:14px;align-items:center;margin-top:18px;padding:16px;border-radius:24px;background:linear-gradient(135deg,#3E8BFF,#7B5CFF);color:#fff}
-.av{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:800;font-size:1.4rem;flex:none}
-.pv b{display:block;font-size:1.1rem}.pv span{opacity:.9;font-size:.9rem}
+.pv{display:flex;gap:14px;align-items:center;margin-top:18px;padding:16px;border-radius:24px;background:linear-gradient(135deg,#2468E8,#5B3FD6);color:#fff}
+.av{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800;font-size:1.4rem;flex:none}
+.pv b{display:block;font-size:1.1rem}.pv span{opacity:.95;font-size:.9rem}
 .out{margin-top:18px;display:grid;gap:12px}
 .out .card{background:var(--card2);box-shadow:none;border-radius:22px;padding:16px 18px;animation:up .35s ease both}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
 .out p{margin:0 0 6px}
-.tag{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:1px 10px;font-size:.82rem;font-weight:600;margin-right:8px}
-.msg{padding:12px 16px;border-radius:18px;background:var(--card2);font-size:.93rem;color:var(--muted);margin-top:14px}
+.tag{display:inline-block;background:var(--blue2);color:#fff;border-radius:999px;padding:1px 10px;font-size:.82rem;font-weight:600;margin-right:8px}
+.msg{padding:12px 16px;border-radius:18px;background:var(--card2);font-size:.93rem;color:var(--muted);margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .msg.warn{background:#FFF1D6;color:#4a3300}
 .tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:460px}
+table{border-collapse:collapse;width:100%;min-width:520px}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:.95rem}
-td input{padding:8px 10px;max-width:110px;border-radius:12px}
+td input{padding:8px 10px;max-width:104px;border-radius:12px}
 .bars{display:flex;align-items:flex-end;gap:12px;height:130px;margin:10px 0 32px}
 .bars div{flex:1;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#7BB4FF,var(--blue2));min-height:6px;position:relative;transition:height .6s cubic-bezier(.2,.8,.2,1)}
 .bars span{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-size:.8rem;color:var(--muted)}
 .bars em{position:absolute;top:-22px;left:0;right:0;text-align:center;font-style:normal;font-size:.8rem;font-weight:600;opacity:0;transition:opacity .2s}
 .bars div:hover em,.bars div:focus em{opacity:1}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stats .card{padding:14px 16px}
-.stats b{font-size:1.7rem;font-weight:800;display:block}.stats span{color:var(--muted);font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stats .card{padding:14px 16px;border-radius:22px}
+.stats b{font-size:1.55rem;font-weight:800;display:block;line-height:1.15;margin-bottom:4px}.stats span{color:var(--muted);font-size:.86rem}
 .three{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:20px}
 ul.plain{padding-left:20px;margin:0}ul.plain li{margin-bottom:6px}
 .yes{color:var(--blue);font-weight:700}
 footer{padding:20px 0 48px;color:var(--muted);font-size:.9rem}
+body.in footer{padding-bottom:135px}
 #money{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.95}
 body.in #money{opacity:.4}
 #gate{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
@@ -102,17 +119,10 @@ body.in #money{opacity:.4}
 .f{margin-bottom:12px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;margin-bottom:6px}
 .chk input{width:22px;height:22px;padding:0;margin-top:1px;accent-color:var(--blue);flex:none;box-shadow:none}
-.err{color:#E5484D;font-size:.92rem;min-height:1.4em;margin:4px 0 8px}
+.err{color:var(--err);font-size:.92rem;min-height:1.4em;margin:4px 0 8px}
 .note{font-size:.85rem;color:var(--muted);margin:14px 0 0;text-align:center}
 .gcard .btn{width:100%;justify-content:center}
-@media(max-width:620px){#who{display:none}}
-:root[data-theme="soft"]{--bg:#1C2438;--card:#252F48;--card2:#2E3A58;--ink:#EDF2FB;--muted:#AAB6CE;--line:#3A4766;--blue:#5AA2FF;--blue2:#3A7BEA;--hi:rgba(255,255,255,.07);--sh:0 10px 30px rgba(8,12,24,.35);--glass:rgba(37,47,72,.72)}
-:root[data-theme="light"]{--bg:#EEF1F7;--card:#fff;--card2:#F6F8FC;--ink:#101828;--muted:#5B6678;--line:#E1E6EF;--blue:#3E8BFF;--blue2:#2468E8;--hi:rgba(255,255,255,.85);--sh:0 10px 30px rgba(40,70,130,.10);--glass:rgba(255,255,255,.7)}
-:root[data-theme="ocean"]{--bg:#12262B;--card:#1A333A;--card2:#214047;--ink:#E8F6F5;--muted:#9FC2C3;--line:#2C4D54;--blue:#2EC4B6;--blue2:#17917F;--hi:rgba(255,255,255,.07);--sh:0 10px 30px rgba(0,10,12,.35);--glass:rgba(26,51,58,.72)}
-:root[data-theme="dusk"]{--bg:#221A33;--card:#2D2342;--card2:#382C54;--ink:#F1EBFA;--muted:#B9A9D6;--line:#44365F;--blue:#A78BFA;--blue2:#7C5CE0;--hi:rgba(255,255,255,.07);--sh:0 10px 30px rgba(10,5,20,.4);--glass:rgba(45,35,66,.72)}
-.btn{background:linear-gradient(180deg,var(--blue),var(--blue2))}
-.chip[aria-selected=true],.chip[aria-pressed=true]{background:linear-gradient(180deg,var(--blue),var(--blue2))}
-.thb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;box-shadow:var(--sh)}
+.demo-bar{margin-top:12px;display:grid;gap:8px}
 #thp{position:fixed;right:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:50;padding:14px;border-radius:22px;display:grid;gap:8px;min-width:190px}
 #thp[hidden]{display:none}
 #thp button{display:flex;align-items:center;gap:10px;border:0;background:var(--card2);color:var(--ink);border-radius:14px;padding:9px 12px;font:600 .95rem Figtree,sans-serif;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
@@ -135,7 +145,7 @@ details summary{cursor:pointer;font-weight:600}
 details p{margin:10px 0 0;color:var(--muted)}
 .chat{display:grid;gap:10px;max-height:440px;overflow-y:auto;padding:4px 2px;margin:14px 0}
 .m{padding:12px 16px;border-radius:22px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.u{justify-self:end;background:linear-gradient(180deg,var(--blue),var(--blue2));color:#fff;border-bottom-right-radius:8px}
+.m.u{justify-self:end;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 60%),var(--blue2);color:#fff;border-bottom-right-radius:8px}
 .m.a{background:var(--card2);box-shadow:0 0 0 1px var(--line);border-bottom-left-radius:8px}
 .m .btn{margin-top:8px;display:flex}
 .ask{display:flex;gap:10px;align-items:flex-end}
@@ -144,7 +154,6 @@ details p{margin:10px 0 0;color:var(--muted)}
 .qs{display:flex;gap:8px;flex-wrap:wrap}
 .qs .chip{font-size:.88rem;padding:8px 14px}
 .dock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:8px}
-.dock .thb{position:static;right:auto;bottom:auto}
 .dock .btn{box-shadow:var(--sh)}
 #aib{display:none}
 body.in #aib{display:inline-flex}
@@ -168,52 +177,115 @@ body.in #mus{display:flex}
 @keyframes eq{50%{height:16px}}
 body.in #thp,body.in #aip{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
 body.in #aip{height:min(600px,calc(100vh - 210px))}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--blue2);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+body:not(.in) .skip{display:none}
+main:focus{outline:0}
+.rb{border-radius:32px;padding:30px;color:#fff;display:grid;gap:8px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.rb::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.14)}
+.rb h1{font-size:clamp(2rem,6vw,3.2rem);color:#fff;margin:0}
+.rb p{color:rgba(255,255,255,.94);margin:0;font-size:1.1rem}
+.rb .em{font-size:2.4rem;line-height:1}
+.rb small{font-weight:600;opacity:.9}
+#ws .three{grid-template-columns:repeat(3,1fr)}
+#ws .three .card h3{margin-bottom:4px}
+#ws .three .card p{color:var(--muted);margin:0}
+@media(max-width:700px){#ws .three{grid-template-columns:1fr}}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dash-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.saved-grid{display:grid;gap:10px;margin-top:14px}
+.saved-item{background:var(--card2);border-radius:20px;padding:14px 16px;border:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.saved-item h4{margin:0 0 4px;font-size:1rem;font-weight:700}
+.saved-item p{margin:0;color:var(--muted);font-size:.9rem}
+.saved-btns{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.modal-bg{position:fixed;inset:0;z-index:80;background:rgba(8,12,24,.6);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
+.modal-bg[hidden]{display:none}
+.modal-card{width:100%;max-width:460px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.badge.ok{background:rgba(20,168,122,.16);color:#2ED8A3;border-color:rgba(20,168,122,.4)}
+.tool-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lang-inline{display:inline-flex;align-items:center;gap:8px}
+.lang-inline select{width:auto;padding:7px 14px;border-radius:999px;font-size:.88rem}
+#problem,#benefits,#business,#pricing,#trust,#faq{content-visibility:auto;contain-intrinsic-size:auto 480px}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+:root[data-theme="light"] .yes{color:#2468E8}
+:root[data-theme="light"] .badge.ok{color:#0B6E4F;background:rgba(11,110,79,.10);border-color:rgba(11,110,79,.35)}
+#testbox{position:fixed;inset:auto 12px 12px 12px;max-height:60vh;overflow:auto;z-index:90;padding:16px;font-size:.88rem}
+#testbox pre{white-space:pre-wrap;margin:0}
 </style>
 </head>
 <body>
+<noscript><p style="padding:20px">MarketMate AI needs JavaScript to run.</p></noscript>
+<div id="sr" class="sr" role="status" aria-live="polite"></div>
+<a class="skip" href="#main">Skip to main content</a>
 <canvas id="money" aria-hidden="true"></canvas>
-<div class="dock"><button class="btn alt sm" id="aib" aria-expanded="false">💬 Ask AI</button><button class="btn alt sm thb" id="thb" aria-haspopup="true" aria-expanded="false">🎨 Theme</button></div>
+<div class="dock"><button type="button" class="btn alt sm" id="aib" aria-expanded="false">💬 Ask AI</button><button type="button" class="btn alt sm thb" id="thb" aria-haspopup="true" aria-expanded="false">🎨 Theme</button></div>
 <div class="card" id="thp" hidden role="group" aria-label="Choose a theme"></div>
+
+<div class="modal-bg" id="aikey-dlg" hidden role="dialog" aria-modal="true" aria-labelledby="aikey-title">
+<div class="card modal-card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<h3 id="aikey-title" style="margin:0;font-size:1.3rem">AI Connection</h3>
+<button type="button" class="xs" id="aikey-x" aria-label="Close AI settings">✕</button>
+</div>
+<p style="color:var(--muted);font-size:.94rem">When hosted on Vercel with <code>GEMINI_API_KEY</code>, AI runs via <code>/api/ai</code> automatically. When running locally as a standalone HTML file, you can optionally paste a Gemini API key for this browser session (never saved in source code).</p>
+<div class="f"><label for="aikey-inp">Gemini API Key <small>(optional, session-only)</small></label><input id="aikey-inp" type="password" placeholder="AIza..." autocomplete="off"></div>
+<div class="err" id="aikey-err" role="alert"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="btn sm" id="aikey-save">Connect Gemini AI</button>
+<button type="button" class="btn alt sm" id="aikey-clear">Use offline smart mode</button>
+</div>
+<p class="note" id="aikey-status" style="text-align:left"></p>
+</div>
+</div>
+
 <div class="card" id="aip" hidden role="dialog" aria-label="Ask MarketMate">
-<header><h2>Ask MarketMate</h2><span><button class="btn alt sm" id="clr">Clear</button> <button class="xs" id="aix" aria-label="Close chat">✕</button></span></header>
+<header><h2>Ask MarketMate</h2><span><button type="button" class="btn alt sm" id="clr">Clear</button> <button type="button" class="xs" id="aix" aria-label="Close chat">✕</button></span></header>
 <div class="qs" id="qs"></div>
 <div class="chat" id="chat" aria-live="polite"><div class="m a">Hi! I can help with low sales, posts that get no response, customer complaints, offers, ad budgets and typical market rates. What is going on in your business?</div></div>
-<div class="ask"><div style="flex:1"><label for="q" style="position:absolute;left:-9999px">Your question</label><textarea id="q" placeholder="Example: My cafe gets few weekday customers. What can I try?"></textarea></div><button class="btn" id="send">Send</button></div>
-<div class="msg">AI advice is a starting point. Rates are rough estimates, so confirm current quotes before you spend.</div>
+<div class="ask"><div style="flex:1"><label for="q" style="position:absolute;left:-9999px">Your question</label><textarea id="q" placeholder="Example: My cafe gets few weekday customers. What can I try?"></textarea></div><button type="button" class="btn" id="send">Send</button></div>
+<div class="msg"><span>AI advice is a starting point. Rates are rough estimates.</span><button type="button" class="btn alt sm" id="aip-key">🔑 AI Setup</button></div>
 </div>
-<div id="gate"><div class="gbox">
+
+<main id="gate"><div class="gbox">
 <div class="brand"><span class="logo">📣 MarketMate AI</span></div>
-<h1>Marketing tools, for marketers.</h1>
+<h1>Marketing help for small businesses.</h1>
 <p>Follow the money from the first post to the final sale, in one place.</p>
-<ul class="ticks"><li>Captions, a 7-day plan and offers in minutes</li><li>Customer groups worth targeting</li><li>Clear results and what to improve</li></ul>
+<ul class="ticks"><li>Captions, a 7-day plan and offers in minutes</li><li>Regional languages: English, Hindi, Kannada, Telugu, Tamil</li><li>Clear dashboard, analytics validation &amp; demo mode</li></ul>
 <div class="card gcard">
-<div class="chips" role="tablist"><button class="chip" id="t-in" role="tab" aria-selected="true">Log in</button><button class="chip" id="t-up" role="tab" aria-selected="false">Sign up</button></div>
-<form id="fin" novalidate>
+<div class="chips" id="auth-tabs" role="tablist"><button type="button" class="chip" id="t-in" role="tab" aria-selected="true" aria-controls="fin" tabindex="0">Log in</button><button type="button" class="chip" id="t-up" role="tab" aria-selected="false" aria-controls="fup" tabindex="-1">Sign up</button></div>
+<form id="fin" role="tabpanel" aria-labelledby="t-in" novalidate>
 <div class="f"><label for="li-e">Email</label><input id="li-e" type="email" autocomplete="email" placeholder="you@company.com"></div>
 <div class="f"><label for="li-p">Password</label><input id="li-p" type="password" autocomplete="current-password"></div>
 <div class="err" id="li-err" role="alert"></div>
 <button class="btn" type="submit">Log in</button>
 </form>
-<form id="fup" hidden novalidate>
+<form id="fup" role="tabpanel" aria-labelledby="t-up" hidden novalidate>
 <div class="f"><label for="su-n">Full name</label><input id="su-n" autocomplete="name"></div>
 <div class="f"><label for="su-e">Work email</label><input id="su-e" type="email" autocomplete="email" placeholder="you@company.com"></div>
 <div class="f"><label for="su-r">Your marketing role</label><select id="su-r"><option value="">Choose your role</option><option>Marketing manager</option><option>Digital marketer</option><option>Social media manager</option><option>Content creator or copywriter</option><option>Brand or product marketer</option><option>Freelance marketer</option><option>Business owner running my own marketing</option></select></div>
 <div class="f"><label for="su-c">Company or brand</label><input id="su-c" autocomplete="organization"></div>
-<div class="f"><label for="su-p">Password <small>(at least 8 characters)</small></label><input id="su-p" type="password" autocomplete="new-password"></div>
+<div class="f"><label for="su-p">Password <small>(8+ characters, letters and numbers)</small></label><input id="su-p" type="password" autocomplete="new-password"></div>
 <label class="chk"><input id="su-k" type="checkbox"><span>I work in marketing, or I run the marketing for my own business.</span></label>
 <div class="err" id="su-err" role="alert"></div>
 <button class="btn" type="submit">Create my account</button>
 </form>
-<p class="note">Free to join, no card needed. Prototype: accounts are saved only in this browser. A live version would verify marketers on a server.</p>
-</div></div></div>
-<div id="app" hidden>
-<div class="bar"><div class="in"><b>MarketMate AI</b><div><a class="l" href="#order">Marketing order</a><a class="l" href="#tool">Try it</a><a class="l" href="#ask" id="nava">Ask AI</a><a class="l" href="#benefits">Benefits</a><a class="l" href="#business">Business</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#trust">Trust</a><a class="l" href="#faq">FAQ</a><span id="who" style="color:var(--muted);margin-right:14px;font-size:.95rem"></span><a class="btn sm" href="#tool" style="margin:0 8px 0 0">Open tool</a><button class="btn alt sm" id="out">Log out</button></div></div></div>
+<div class="demo-bar">
+<button type="button" class="btn alt" id="demo-btn">🚀 Explore MarketMate Demo</button>
+</div>
+<p class="note">Prototype: accounts use salted PBKDF2 hashes in this browser. A production deployment uses server-side Argon2id/bcrypt and HTTP-only sessions.</p>
+</div></div></main>
 
+<div id="app" hidden>
+<nav class="bar" aria-label="Main"><div class="in"><b>MarketMate AI</b><div class="nl"><a class="l" href="#ws" id="navws" style="display:none">Workspace</a><a class="l" href="#dash">Dashboard</a><a class="l" href="#order">Order</a><a class="l" href="#tool">Tools</a><a class="l" href="#business">Business</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">FAQ</a></div><div class="nu"><span id="who"></span><button type="button" class="btn alt sm" id="aikey-btn" title="Configure AI">🔑 AI</button><button type="button" class="btn alt sm" id="out">Log out</button></div></div></nav>
+
+<main id="main" tabindex="-1">
+<section id="ws" hidden><div class="wrap"></div></section>
 <header class="hero"><div class="wrap">
 <h1>Marketing,<br>in the right order.</h1>
 <p>MarketMate AI walks small business owners through marketing one stage at a time: know your business, attract people, keep them interested, turn them into buyers, then learn what worked. No agency and no marketing degree needed.</p>
-<div class="row"><a class="btn" href="#tool">Start with my business</a><a class="btn alt" href="#order">See the order</a></div>
-<div class="trust"><span>Free to start</span><span>Your data stays in your browser</span><span>You approve every post</span></div>
+<div class="row"><a class="btn" href="#tool">Start with my business</a><a class="btn alt" href="#order">See the order</a><button type="button" class="btn alt" id="hero-demo">🚀 Load Demo Data</button></div>
+<div class="trust"><span>Free to start</span><span>Per-user browser storage</span><span>5 Indian languages</span><span>You approve every post</span></div>
 <div class="sample">
 <div class="card"><small>Example input</small><p>Asha’s Home Bakery, Bengaluru. Eggless cakes from ₹500. Goal: more weekend orders.</p></div>
 <div class="card"><small>Example result</small><p>“Weekend plans sorted 🎂 Fresh eggless cakes from ₹500, baked to order in Bengaluru. Message us by Friday to book yours!”</p><p>Plus a 7-day plan, three customer groups and a first-order offer.</p></div>
@@ -225,6 +297,21 @@ body.in #aip{height:min(600px,calc(100vh - 210px))}
 <div class="card"><b>No clear results</b><span>You post, but can’t see what brought sales.</span></div>
 </div></div></header>
 
+<section id="dash"><div class="wrap"><div class="card">
+<div class="dash-head">
+<div>
+<h2 style="font-size:1.75rem;margin-bottom:2px">Marketing overview</h2>
+<p style="color:var(--muted);margin:0;font-size:.94rem">Live summary from your saved campaigns, monthly budget, and 4-week funnel analytics.</p>
+</div>
+<div class="dash-actions">
+<span class="badge" id="ai-badge">AI: Checking…</span>
+<button type="button" class="btn alt sm" id="dash-demo">🚀 Load demo data</button>
+</div>
+</div>
+<div class="stats" id="dash-kpis"></div>
+<div id="dash-saved"></div>
+</div></div></section>
+
 <section id="order"><div class="wrap">
 <h2>The marketing order</h2>
 <p style="color:var(--muted)">Tap each stage to see what it means in plain words and what to do. The funnel narrows because fewer people move on at each stage. That is normal.</p>
@@ -232,9 +319,15 @@ body.in #aip{height:min(600px,calc(100vh - 210px))}
 </div></section>
 
 <section id="tool"><div class="wrap"><div class="card">
-<h2 style="font-size:1.8rem">Try it, step by step</h2>
-<div class="prog"><div class="pbar"><i id="pf"></i></div><span id="pt">0 of 5 steps done</span><button class="btn alt sm" id="cpall">Copy my plan</button></div>
-<p class="msg" style="margin-top:0">Your details stay in this browser. AI suggestions are drafts, so read and edit before posting.</p>
+<div class="tool-top">
+<h2 style="font-size:1.8rem;margin:0">Try it, step by step</h2>
+<div class="lang-inline">
+<label for="tool-lang" style="margin:0;font-size:.86rem;color:var(--muted)">Language</label>
+<select id="tool-lang" aria-label="Content language"><option value="English">English</option><option value="Hindi">Hindi (हिन्दी)</option><option value="Kannada">Kannada (ಕನ್ನಡ)</option><option value="Telugu">Telugu (తెలుగు)</option><option value="Tamil">Tamil (தமிழ்)</option></select>
+</div>
+</div>
+<div class="prog"><div class="pbar"><i id="pf"></i></div><span id="pt">0 of 5 steps done</span><button type="button" class="btn alt sm" id="save-snap">Save to dashboard</button><button type="button" class="btn alt sm" id="cpall">Copy my plan</button></div>
+<p class="msg" style="margin-top:0"><span>Your details are saved separately under your account. AI suggestions are drafts, so read and edit before posting.</span></p>
 <div class="chips" id="chips" role="tablist"></div>
 
 <div class="panel" id="p0">
@@ -242,35 +335,45 @@ body.in #aip{height:min(600px,calc(100vh - 210px))}
 <div><label for="f-name">Business name</label><input id="f-name" placeholder="Example: Asha’s Home Bakery"></div>
 <div><label for="f-type">Business type</label><select id="f-type"><option>Café or restaurant</option><option>Home-based food business</option><option>Retail shop or boutique</option><option>Salon or personal care</option><option>Other service</option></select></div>
 <div><label for="f-city">Location</label><input id="f-city" placeholder="Example: Bengaluru"></div>
+<div><label for="f-lang">Preferred output language</label><select id="f-lang"><option value="English">English</option><option value="Hindi">Hindi (हिन्दी)</option><option value="Kannada">Kannada (ಕನ್ನಡ)</option><option value="Telugu">Telugu (తెలుగు)</option><option value="Tamil">Tamil (தமிழ்)</option></select></div>
 <div><label for="f-budget">Monthly marketing budget: <b id="bv">₹2,000</b></label><input id="f-budget" type="range" min="0" max="20000" step="500" value="2000"></div>
+<div><label for="f-spent">Budget spent so far (₹)</label><input id="f-spent" type="number" min="0" placeholder="Example: 1500"></div>
 </div>
 <div class="grid" style="margin-top:14px">
 <div><label for="f-product">What do you sell? <small>(with prices if you like)</small></label><textarea id="f-product" placeholder="Example: Eggless cakes from ₹500, cupcake box of 6 for ₹300"></textarea></div>
 <div><label for="f-aud">Who buys from you now? <small>(a guess is fine)</small></label><textarea id="f-aud" placeholder="Example: Nearby families, college students, office teams"></textarea></div>
 </div>
 <div class="pv"><div class="av" id="pv-a">?</div><div><b id="pv-n">Your business name</b><span id="pv-t">Type · Location · Budget</span></div></div>
-<p style="margin-top:18px"><button class="btn" id="save">Save and continue</button></p>
-<div class="msg warn" id="save-msg" hidden></div>
+<p style="margin-top:18px"><button type="button" class="btn" id="save">Save and continue</button></p>
+<div class="msg warn" id="save-msg" role="status" hidden></div>
 </div>
 
 <div class="panel" id="p1" hidden>
-<label>What is this post for?</label><div class="chips" data-g="goal"></div>
-<label>Tone</label><div class="chips" data-g="tone"></div>
-<p style="margin-top:8px"><button class="btn" id="g1">Write my posts</button></p><div class="out" id="o1"></div>
+<span class="flbl" id="lbl-goal">What is this post for?</span><div class="chips" data-g="goal" role="group" aria-labelledby="lbl-goal"></div>
+<span class="flbl" id="lbl-tone">Tone</span><div class="chips" data-g="tone" role="group" aria-labelledby="lbl-tone"></div>
+<p style="margin-top:8px"><button type="button" class="btn" id="g1">Write my posts</button></p><div class="out" id="o1"></div>
 </div>
 <div class="panel" id="p2" hidden>
 <p style="color:var(--muted)">Get a 7-day posting plan and the customer groups most likely to respond.</p>
-<button class="btn" id="g2">Build my plan</button><div class="out" id="o2"></div>
+<button type="button" class="btn" id="g2">Build my plan</button><div class="out" id="o2"></div>
 </div>
 <div class="panel" id="p3" hidden>
 <p style="color:var(--muted)">Get offers and discounts that fit your budget and give people a reason to buy now.</p>
-<button class="btn" id="g3">Suggest offers</button><div class="out" id="o3"></div>
+<button type="button" class="btn" id="g3">Suggest offers</button><div class="out" id="o3"></div>
 </div>
 <div class="panel" id="p4" hidden>
-<p style="color:var(--muted)">After a week or two, enter your numbers. Or use sample numbers to see how it works.</p>
-<div class="tbl"><table><thead><tr><th>Week</th><th>People reached</th><th>Clicks or enquiries</th><th>Orders</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="g4">Show results and tips</button><button class="btn alt" id="sd">Use sample numbers</button></p><div class="out" id="o4"></div>
+<p style="color:var(--muted)">Enter your weekly funnel numbers. Clicks and enquiries cannot exceed reach, and orders cannot exceed clicks or enquiries.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Week</th><th scope="col">People reached</th><th scope="col">Clicks</th><th scope="col">Enquiries</th><th scope="col">Orders</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn" id="g4">Show results and tips</button><button type="button" class="btn alt" id="sd">Use sample numbers</button></p><div class="out" id="o4"></div>
 </div>
+</div></div></section>
+
+<section id="problem"><div class="wrap">
+<h2>Problem, solution, impact</h2>
+<div class="three">
+<div class="card"><h3>The problem</h3><p style="color:var(--muted);margin:0">Small businesses have no marketing budget, no time and no clear way to see what brings sales.</p></div>
+<div class="card"><h3>Our solution</h3><p style="color:var(--muted);margin:0">A guided five-stage assistant that writes posts in five Indian languages, plans a week, suggests offers and checks your numbers.</p></div>
+<div class="card"><h3>The impact</h3><p style="color:var(--muted);margin:0">Owners post consistently, target the right customers and decide using real funnel numbers instead of guesses.</p></div>
 </div></div></section>
 
 <section id="benefits"><div class="wrap">
@@ -279,7 +382,7 @@ body.in #aip{height:min(600px,calc(100vh - 210px))}
 <div class="card"><h3>Save money</h3><p style="color:var(--muted);margin:0">Plans and posts an agency would charge for, from a free tier to a small monthly fee.</p></div>
 <div class="card"><h3>Save time</h3><p style="color:var(--muted);margin:0">A week of posts and a plan in a minute, not an evening of guessing.</p></div>
 <div class="card"><h3>Know your customers</h3><p style="color:var(--muted);margin:0">See which groups are likely to buy and how to reach each one.</p></div>
-<div class="card"><h3>Decide with numbers</h3><p style="color:var(--muted);margin:0">Enter reach, clicks and orders. See what to change next.</p></div>
+<div class="card"><h3>Decide with numbers</h3><p style="color:var(--muted);margin:0">Enter reach, clicks, enquiries and orders. See what to change next.</p></div>
 </div></div></section>
 
 <section id="business"><div class="wrap">
@@ -287,10 +390,10 @@ body.in #aip{height:min(600px,calc(100vh - 210px))}
 <div class="three">
 <div class="card"><h3>Who it is for</h3><p style="color:var(--muted);margin:0">Cafés, restaurants, home bakers, boutiques, salons and other small businesses without a marketing team.</p></div>
 <div class="card"><h3>How it earns</h3><ul class="plain"><li>Free tier: a few posts and one plan a month</li><li>Paid plan, about ₹299–999 a month: unlimited content, scheduling, analytics</li><li>Add-ons: regional languages, festival kits</li></ul></div>
-<div class="card"><h3>How it grows</h3><ul class="plain"><li>Instagram, Facebook, WhatsApp Business</li><li>Kannada, Hindi and more languages</li><li>Templates by industry</li><li>Real sales data from billing tools</li><li>More cities through local business groups</li></ul></div>
+<div class="card"><h3>How it grows</h3><ul class="plain"><li>Instagram, Facebook, WhatsApp Business</li><li>Kannada, Hindi, Telugu, Tamil and more languages</li><li>Templates by industry</li><li>Real sales data from billing tools</li><li>More cities through local business groups</li></ul></div>
 </div>
 <div class="card" style="margin-top:14px"><h3>How it compares</h3>
-<div class="tbl"><table><thead><tr><th></th><th>MarketMate AI</th><th>Canva</th><th>ChatGPT</th><th>HubSpot</th></tr></thead><tbody>
+<div class="tbl"><table><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">MarketMate AI</th><th scope="col">Canva</th><th scope="col">ChatGPT</th><th scope="col">HubSpot</th></tr></thead><tbody>
 <tr><td>Writes captions</td><td class="yes">Yes</td><td>Partly</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Plans campaigns</td><td class="yes">Yes</td><td>No</td><td>With your prompts</td><td>Yes</td></tr>
 <tr><td>Finds customer groups</td><td class="yes">Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
@@ -313,9 +416,9 @@ body.in #aip{height:min(600px,calc(100vh - 210px))}
 <ul class="plain">
 <li>AI writes drafts. You read, edit and approve before anything is posted.</li>
 <li>MarketMate never posts or logs in to your social accounts for you.</li>
-<li>Results use only the numbers you enter. We do not invent statistics.</li>
-<li>If AI is unavailable, the page tells you and shows simple templates instead.</li>
-<li>In this prototype, your profile stays in your browser.</li>
+<li>Results use only the numbers you enter, with strict funnel validation. We do not invent statistics.</li>
+<li>If live AI is unavailable, the page tells you clearly, gives a Retry button, and shows dynamic drafts instead.</li>
+<li>In this prototype, each user's profile, campaigns, and analytics are stored separately in the browser.</li>
 </ul></div></div></section>
 
 <section id="faq"><div class="wrap">
@@ -324,120 +427,681 @@ body.in #aip{height:min(600px,calc(100vh - 210px))}
 <details class="card"><summary>Is it free?</summary><p>Yes, to try. A free plan stays at launch. Paid plans add unlimited use and extra features.</p></details>
 <details class="card"><summary>Will the AI replace me?</summary><p>No. It gives you first drafts and ideas. You choose what goes out.</p></details>
 <details class="card"><summary>Where do I post the content?</summary><p>Copy captions into Instagram, Facebook or WhatsApp. Direct posting is planned for a later version.</p></details>
-<details class="card"><summary>Is my data safe?</summary><p>In this prototype your details are kept only in your browser. A live version would add a secure server and a privacy policy.</p></details>
+<details class="card"><summary>Is my data safe?</summary><p>In this prototype your details are kept per account in your browser. A live version adds server-side Argon2id/bcrypt auth and a database.</p></details>
 </div></section>
-<footer><div class="wrap">MarketMate AI is a hackathon prototype. AI suggestions are drafts, not guaranteed results.</div></footer>
+</main>
+<footer><div class="wrap">MarketMate AI is a hackathon prototype. AI suggestions are drafts, not guaranteed results. <button type="button" class="btn alt sm" id="run-tests">Run self-tests</button></div></footer>
 </div>
 
 <script>
 (function(){
+/* Shared safe storage, per-user isolation, clipboard, JSON parser, and 3-tier AI helper */
+window.mmEl=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+var mem={};
+window.mmStore={
+  get:function(k){try{return localStorage.getItem(k)}catch(e){return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null}},
+  set:function(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=String(v)}},
+  del:function(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}
+};
+var sessMem={};
+window.mmSess={
+  get:function(k){try{return sessionStorage.getItem(k)}catch(e){return Object.prototype.hasOwnProperty.call(sessMem,k)?sessMem[k]:null}},
+  set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){sessMem[k]=String(v)}},
+  del:function(k){try{sessionStorage.removeItem(k)}catch(e){delete sessMem[k]}}
+};
+window.mmUserEmail=function(){
+  var e=mmSess.get("mm-session")||"",t=Number(mmSess.get("mm-ts")||0);
+  if(e&&t&&Date.now()-t>1800000){mmSess.del("mm-session");mmSess.del("mm-ts");return ""}
+  return e;
+};
+(function(){var last=0;["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(){var n=Date.now();if(n-last>10000&&mmSess.get("mm-session")){last=n;mmSess.set("mm-ts",String(n))}},true)})})();
+window.mmUserData={
+  load:function(email){
+    var em=email||window.mmUserEmail();
+    if(!em)return{profile:{},weeks:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],saved:[]};
+    try{
+      var d=JSON.parse(mmStore.get("mm-data:"+em)||"{}");
+      return{
+        profile:d.profile&&typeof d.profile==="object"?d.profile:{},
+        weeks:Array.isArray(d.weeks)&&d.weeks.length===4?d.weeks:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+        saved:Array.isArray(d.saved)?d.saved:[]
+      };
+    }catch(e){return{profile:{},weeks:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],saved:[]}}
+  },
+  save:function(patch,email){
+    var em=email||window.mmUserEmail();if(!em)return;
+    var cur=window.mmUserData.load(em);
+    if(patch.profile!==undefined)cur.profile=patch.profile;
+    if(patch.weeks!==undefined)cur.weeks=patch.weeks;
+    if(patch.saved!==undefined)cur.saved=patch.saved;
+    mmStore.set("mm-data:"+em,JSON.stringify(cur));
+  }
+};
+window.mmBizContext=function(detailed,email){
+  try{
+    var p=window.mmUserData.load(email).profile;
+    if(!p||!p.name)return "";
+    if(detailed&&!p.product)return "";
+    return detailed
+      ? "About the user's business: "+p.name+" ("+p.type+") in "+(p.city||"India")+", sells "+p.product+", language "+(p.lang||"English")+", monthly marketing budget Rs "+(p.budget||"unknown")+".\n\n"
+      : "Business context: "+p.name+" ("+p.type+") in "+(p.city||"India")+", language "+(p.lang||"English")+". ";
+  }catch(e){return ""}
+};
+window.mmCopy=function(text,btn,label){
+  function ok(){var sr=document.getElementById("sr");if(sr)sr.textContent="Copied to clipboard";if(btn){btn.textContent="Copied";if(label)setTimeout(function(){btn.textContent=label},1800)}}
+  function fail(){
+    try{var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.left="-9999px";document.body.appendChild(ta);ta.select();var s=document.execCommand("copy");document.body.removeChild(ta);if(s){ok();return}}catch(e){}
+    if(btn){btn.textContent="Copy by hand";if(label)setTimeout(function(){btn.textContent=label},1800)}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok).catch(fail);
+  }else fail();
+};
+window.mmParseJSON=function(t){
+  var s=String(t||"").replace(/```json|```/gi,"").trim();
+  try{return JSON.parse(s)}catch(e){}
+  var a=s.indexOf("{"),b=s.lastIndexOf("}");
+  if(a!==-1&&b>a)return JSON.parse(s.slice(a,b+1));
+  throw new Error("Invalid JSON");
+};
+
+var ready=Promise.resolve();
+window.__aiErr="";
+window.__aiMode="Checking…";
+
+function callGeminiDirect(key,msgs,onText){
+  var contents=msgs.map(function(m){return{role:m.role==="assistant"?"model":"user",parts:[{text:String(m.content||"")}]}});
+  var url="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+  return fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:contents})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+      if(!r.ok){var er=new Error((j.error&&j.error.message)||"Gemini error");er.code=r.status===429?"rate_limited":r.status===400||r.status===403?"bad_key":"ai";throw er}
+      var parts=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
+      var txt=parts.map(function(p){return p.text||""}).join("").trim();
+      if(!txt){var e2=new Error("Empty AI response");e2.code="ai";throw e2}
+      if(onText)onText(txt);
+      return txt;
+    })},function(){var er=new Error("network");er.code="network";throw er});
+}
+
+window.mmUpdateAIBadge=function(){
+  var badge=document.getElementById("ai-badge"),status=document.getElementById("aikey-status"),key=mmSess.get("mm-gemini-key");
+  var txt=key?"AI: Connected (Gemini Browser Key)":window.__aiMode==="server"?"AI: Connected (Server /api/ai)":"AI: Offline Smart Drafts";
+  if(badge){badge.textContent=txt;badge.classList.toggle("ok",!!(key||window.__aiMode==="server"))}
+  if(status){status.textContent=key?"Status: Using your session Gemini API key.":"Status: "+(window.__aiMode==="server"?"Server /api/ai is active.":"No browser key set (uses /api/ai if hosted, or offline smart drafts).")}
+};
+
+window.mmAI=function(msgs,onText){
+  window.__aiErr="";
+  return ready.then(function(){
+    var bKey=mmSess.get("mm-gemini-key");
+    if(bKey){
+      return callGeminiDirect(bKey,msgs,onText).catch(function(e){window.__aiErr=(e&&e.code)||"ai";throw e});
+    }
+    return fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:msgs})})
+      .then(function(r){
+        return r.json().catch(function(){return{}}).then(function(j){
+          if(!r.ok||!j.text){var er=new Error(j.error||"AI request failed");er.code=j.code||(r.status===404?"no_backend":"ai");window.__aiErr=er.code;throw er}
+          window.__aiMode="server";window.mmUpdateAIBadge();
+          if(onText)onText(j.text);
+          return j.text;
+        });
+      },function(){
+        window.__aiErr=location.protocol==="file:"?"no_backend":"network";
+        throw new Error(window.__aiErr);
+      });
+  });
+};
+
+window.mmAIMsg=function(){
+  var c=window.__aiErr;
+  if(c==="no_key")return "AI backend has no GEMINI_API_KEY configured. Click 🔑 AI to add a session key or deploy with GEMINI_API_KEY.";
+  if(c==="bad_key")return "Your Gemini API key looks invalid or lacks permission. Check it in 🔑 AI Setup.";
+  if(c==="no_backend")return "Running offline without /api/ai. Click 🔑 AI to connect a Gemini key for live AI, or edit these smart drafts.";
+  if(c==="not_granted")return "AI access was not allowed. Allow it when asked, then retry.";
+  if(c==="rate_limited")return "Too many AI requests right now. Wait a minute and click Retry.";
+  if(c==="network")return "Could not reach the AI service. Check your connection and click Retry.";
+  return "Live AI could not generate a valid response right now. Click Retry or edit these smart drafts.";
+};
+})();
+</script>
+<script>
+(function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
-var P={};try{P=JSON.parse(localStorage.getItem("mm-p")||"{}")}catch(e){}
-var F=["name","type","city","budget","product","aud"];
-F.forEach(function(k){if(P[k]!==undefined&&P[k]!=="")$("#f-"+k).value=P[k]});
+var el=window.mmEl;
+var F=["name","type","city","lang","budget","spent","product","aud"];
+var P={};
+var done={};
+var I=[];
 
 var S=[
-{n:"Know your business",s:"Foundation",w:100,c:"#3E8BFF",what:"Before promoting anything, say who you are, what you sell and who buys.",does:"Saves your business profile so every suggestion fits your shop.",todo:"Fill in the profile form. A rough guess is fine."},
-{n:"Attract",s:"Get noticed",w:88,c:"#6A6DFF",what:"Get people to see you. This is posts, captions and hashtags.",does:"Writes captions and hashtags for the goal and tone you pick.",todo:"Choose a goal, then copy a caption into Instagram or WhatsApp."},
-{n:"Engage",s:"Keep them interested",w:76,c:"#9B5CF6",what:"Keep people interested by posting regularly to the right groups.",does:"Builds a 7-day plan and finds customer groups to target.",todo:"Follow the plan one day at a time."},
-{n:"Convert",s:"Make them buy",w:64,c:"#14A87A",what:"Give people a reason to buy now, like a discount or a bundle.",does:"Suggests offers that fit your budget and customers.",todo:"Pick one offer and put it in your posts."},
-{n:"Improve",s:"Learn and repeat",w:52,c:"#F08A24",what:"Check what worked, drop what didn’t, repeat what did.",does:"Shows your reach, clicks and orders, then suggests what to change.",todo:"Enter your weekly numbers and read the tips."}];
-var cur=0,done={};
+{n:"Know your business",s:"Foundation",w:100,c:"#2468E8",what:"Before promoting anything, say who you are, what you sell and who buys.",does:"Saves your business profile separately under your account so every suggestion fits your shop.",todo:"Fill in the profile form and choose your language."},
+{n:"Attract",s:"Get noticed",w:88,c:"#4F52E0",what:"Get people to see you. This is posts, captions and hashtags.",does:"Writes captions and hashtags in English or regional languages for the goal and tone you pick.",todo:"Choose a goal, then copy a caption into Instagram or WhatsApp."},
+{n:"Engage",s:"Keep them interested",w:76,c:"#7C3AED",what:"Keep people interested by posting regularly to the right groups.",does:"Builds a 7-day plan and finds customer groups to target.",todo:"Follow the plan one day at a time."},
+{n:"Convert",s:"Make them buy",w:64,c:"#0B7A59",what:"Give people a reason to buy now, like a discount or a bundle.",does:"Suggests offers that fit your budget and customers.",todo:"Pick one offer and put it in your posts."},
+{n:"Improve",s:"Learn and repeat",w:52,c:"#B45309",what:"Check what worked, drop what didn’t, repeat what did.",does:"Validates your reach, clicks, enquiries and orders, then suggests what to change.",todo:"Enter your weekly numbers and read the tips."}];
+
 var st=$("#stages"),ch=$("#chips"),sb=[],cb=[];
 S.forEach(function(x,i){
-  var b=el("button","stage");b.style.setProperty("--c",x.c);b.style.width=x.w+"%";b.setAttribute("aria-pressed","false");
-  b.appendChild(el("span","",x.n));b.appendChild(el("small","",x.s));b.onclick=function(){pick(i,false)};st.appendChild(b);sb.push(b);
-  var c=el("button","chip",(i+1)+". "+x.n);c.setAttribute("role","tab");c.onclick=function(){pick(i,true)};ch.appendChild(c);cb.push(c)});
-function pick(i,tab){cur=i;
+  var b=el("button","stage");b.type="button";b.style.setProperty("--c",x.c);b.style.width=x.w+"%";b.setAttribute("aria-pressed","false");
+  b.appendChild(el("span","",x.n));b.appendChild(el("small","",x.s));b.onclick=function(){pick(i)};st.appendChild(b);sb.push(b);
+  var c=el("button","chip",(i+1)+". "+x.n);c.type="button";c.setAttribute("role","tab");c.id="tab"+i;c.setAttribute("aria-controls","p"+i);c.onclick=function(){pick(i)};ch.appendChild(c);cb.push(c);
+});
+ch.addEventListener("keydown",function(e){var n=cb.indexOf(document.activeElement);if(n<0)return;var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();var t=(n+d+cb.length)%cb.length;pick(t);cb[t].focus()});
+function pick(i){
   sb.forEach(function(b,k){b.setAttribute("aria-pressed",k===i)});
-  cb.forEach(function(b,k){b.setAttribute("aria-selected",k===i);b.classList.toggle("done",!!done[k])});
-  for(var k=0;k<5;k++)$("#p"+k).hidden=k!==i;
+  cb.forEach(function(b,k){b.setAttribute("aria-selected",k===i);b.tabIndex=k===i?0:-1;b.classList.toggle("done",!!done[k])});
+  for(var k=0;k<5;k++){var pp=$("#p"+k);pp.hidden=k!==i;pp.setAttribute("role","tabpanel");pp.setAttribute("aria-labelledby","tab"+k)}
   var d=$("#detail"),x=S[i];d.replaceChildren(el("h3","",x.n),el("p","",x.what));
   d.appendChild(el("div","k","What MarketMate does"));d.appendChild(el("p","",x.does));
   d.appendChild(el("div","k","What you do"));d.appendChild(el("p","",x.todo));
-  var go=el("button","btn sm","Try this step");go.style.marginTop="16px";go.onclick=function(){$("#tool").scrollIntoView()};d.appendChild(go)}
-function mark(i){done[i]=1;cb[i].classList.add("done");var n=Object.keys(done).length;$("#pf").style.width=n*20+"%";$("#pt").textContent=n+" of 5 steps done"+(n===5?". Nice work!":"")}
-function nxt(o,i){if(i>3)return;var b=el("button","btn","Next: "+S[i+1].n);b.onclick=function(){pick(i+1,true);$("#tool").scrollIntoView()};o.appendChild(b)}
-pick(0,false);
+  var go=el("button","btn sm","Try this step");go.type="button";go.style.marginTop="16px";go.onclick=function(){$("#tool").scrollIntoView()};d.appendChild(go);
+}
+function mark(i){
+  done[i]=1;cb[i].classList.add("done");
+  var n=Object.keys(done).length;$("#pf").style.width=n*20+"%";
+  $("#pt").textContent=n+" of 5 steps done"+(n===5?". Nice work!":"");
+}
+function nxt(o,i){
+  if(i>3)return;
+  var b=el("button","btn","Next: "+S[i+1].n);b.type="button";
+  b.onclick=function(){pick(i+1);$("#tool").scrollIntoView()};
+  o.appendChild(b);
+}
+pick(0);
 
-/* profile */
-function pv(){var n=$("#f-name").value.trim(),t=$("#f-type").value,c=$("#f-city").value.trim(),b=Number($("#f-budget").value);
-  $("#pv-a").textContent=n?n[0].toUpperCase():"?";$("#pv-n").textContent=n||"Your business name";
-  $("#bv").textContent="₹"+b.toLocaleString("en-IN");$("#pv-t").textContent=t+" · "+(c||"Location")+" · ₹"+b.toLocaleString("en-IN")+"/month"}
-F.forEach(function(k){$("#f-"+k).addEventListener("input",pv)});pv();
+/* Profile & language sync */
+function pv(){
+  var n=$("#f-name").value.trim(),t=$("#f-type").value,c=$("#f-city").value.trim(),l=$("#f-lang").value||"English",b=Number($("#f-budget").value)||0;
+  $("#pv-a").textContent=n?n[0].toUpperCase():"?";
+  $("#pv-n").textContent=n||"Your business name";
+  $("#bv").textContent="₹"+b.toLocaleString("en-IN");
+  $("#pv-t").textContent=t+" · "+(c||"Location")+" · "+l+" · ₹"+b.toLocaleString("en-IN")+"/month";
+}
+F.forEach(function(k){var elF=$("#f-"+k);if(elF)elF.addEventListener("input",pv)});
+$("#f-lang").addEventListener("change",function(){$("#tool-lang").value=this.value;P.lang=this.value;pv()});
+$("#tool-lang").addEventListener("change",function(){
+  $("#f-lang").value=this.value;P.lang=this.value;pv();
+  if(mmUserEmail())mmUserData.save({profile:P});
+});
+pv();
+
+/* Saved Campaigns + Dashboard Renderer */
+function saveCampaignItem(kind,title,summary,blocks,platform){
+  if(!mmUserEmail())return;
+  var ud=mmUserData.load();
+  var list=ud.saved.slice();
+  var item={
+    id:kind+"-"+Date.now(),
+    kind:kind,
+    title:title,
+    lang:P.lang||$("#tool-lang").value||"English",
+    platform:platform||"Instagram & WhatsApp",
+    summary:summary,
+    blocks:blocks,
+    date:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"})
+  };
+  list.unshift(item);
+  if(list.length>15)list=list.slice(0,15);
+  mmUserData.save({saved:list});
+  renderDashboard();
+}
+window.mmSaveCampaignItem=saveCampaignItem;
+
+function renderDashboard(){
+  var ud=mmUserData.load();
+  var weeks=ud.weeks||[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+  var totR=0,totC=0,totE=0,totO=0;
+  weeks.forEach(function(r){totR+=Number(r[0])||0;totC+=Number(r[1])||0;totE+=Number(r[2])||0;totO+=Number(r[3])||0});
+  var leads=totE||totC;
+  var convRate=leads?(totO/leads*100).toFixed(1)+"%":"0%";
+  var platCounts={};
+  ud.saved.forEach(function(s){
+    var p=s.platform||"Instagram";
+    platCounts[p]=(platCounts[p]||0)+1;
+  });
+  var bestPlat=Object.keys(platCounts).sort(function(a,b){return platCounts[b]-platCounts[a]})[0]||(totR?"Instagram":"—");
+  var bud=Number((ud.profile&&ud.profile.budget)||$("#f-budget").value)||0;
+  var spent=Number((ud.profile&&ud.profile.spent)||$("#f-spent").value)||0;
+  var budText=bud?Math.round(spent/bud*100)+"% ("+"₹"+spent.toLocaleString("en-IN")+" / ₹"+bud.toLocaleString("en-IN")+")":(spent?"₹"+spent.toLocaleString("en-IN"):"₹0 budget set");
+
+  var kpis=$("#dash-kpis");
+  if(kpis){
+    kpis.replaceChildren();
+    [
+      [ud.saved.length,"Total campaigns saved"],
+      [totR.toLocaleString("en-IN"),"Total reach"],
+      [totE.toLocaleString("en-IN"),"Total enquiries ("+totC.toLocaleString("en-IN")+" clicks)"],
+      [totO+" ("+convRate+")","Total conversions"],
+      [bestPlat,"Top platform"],
+      [budText,"Budget utilisation"]
+    ].forEach(function(x){
+      var c=el("div","card");c.appendChild(el("b","",String(x[0])));c.appendChild(el("span","",x[1]));kpis.appendChild(c);
+    });
+  }
+
+  var box=$("#dash-saved");
+  if(box){
+    box.replaceChildren();
+    if(!ud.saved.length){
+      box.appendChild(el("div","msg","No saved campaigns yet. Generate posts, plans, or offers below — or click Load demo data to see a full example."));
+      return;
+    }
+    var h=el("h3","","Saved campaigns & content");h.style.marginTop="18px";box.appendChild(h);
+    var grid=el("div","saved-grid");
+    ud.saved.forEach(function(item){
+      var row=el("div","saved-item");
+      var info=el("div");
+      info.appendChild(el("h4","",item.title+" ("+item.lang+" · "+item.date+")"));
+      info.appendChild(el("p","",item.summary));
+      row.appendChild(info);
+      var btns=el("div","saved-btns");
+      var cpB=el("button","btn alt sm","Copy");cpB.type="button";
+      cpB.onclick=function(){mmCopy(item.title+"\n\n"+(item.blocks||[]).join("\n\n"),cpB,"Copy")};
+      var edB=el("button","btn alt sm","Rename");edB.type="button";
+      edB.onclick=function(){
+        var inp=el("input");inp.value=item.title;inp.setAttribute("aria-label","Campaign title");
+        var ok=el("button","btn sm","Save");ok.type="button";
+        info.replaceChildren(inp,ok);inp.focus();
+        function commit(){var nn=inp.value.trim();if(nn){var cur=mmUserData.load();cur.saved=cur.saved.map(function(x){if(x.id===item.id)x.title=nn;return x});mmUserData.save({saved:cur.saved})}renderDashboard()}
+        ok.onclick=commit;inp.onkeydown=function(e){if(e.key==="Enter")commit();if(e.key==="Escape")renderDashboard()};
+      };
+      var delB=el("button","btn alt sm","Delete");delB.type="button";
+      delB.onclick=function(){
+        var cur=mmUserData.load();
+        cur.saved=cur.saved.filter(function(x){return x.id!==item.id});
+        mmUserData.save({saved:cur.saved});renderDashboard();
+      };
+      btns.appendChild(cpB);btns.appendChild(edB);btns.appendChild(delB);
+      row.appendChild(btns);
+      grid.appendChild(row);
+    });
+    box.appendChild(grid);
+  }
+}
+window.mmRenderDashboard=renderDashboard;
+
+/* Save Step 0 */
 $("#save").onclick=function(){
-  F.forEach(function(k){P[k]=$("#f-"+k).value.trim()});
-  try{localStorage.setItem("mm-p",JSON.stringify(P))}catch(e){}
+  F.forEach(function(k){var e=$("#f-"+k);if(e)P[k]=e.value.trim()});
+  P.lang=$("#f-lang").value||"English";
+  $("#tool-lang").value=P.lang;
   var m=$("#save-msg");m.hidden=false;
+  if(P.spent!==""&&(!isFinite(Number(P.spent))||Number(P.spent)<0)){m.className="msg warn";m.textContent="Budget spent must be 0 or higher.";return}
+  mmUserData.save({profile:P});
+  renderDashboard();
   if(!P.name||!P.product){m.className="msg warn";m.textContent="Add your business name and what you sell to continue.";return}
-  m.className="msg";m.textContent="Saved. Next: Attract.";mark(0);setTimeout(function(){pick(1,true)},600)};
+  m.className="msg";m.textContent="Saved to your account. Next: Attract.";mark(0);setTimeout(function(){pick(1)},600);
+};
 
-/* chip groups */
+/* Chip groups */
 var G={goal:["Announce a new product","Get more orders","Festival offer","Win back customers"],tone:["Friendly","Professional","Playful"]},sel={goal:0,tone:0};
-$$("[data-g]").forEach(function(box){var g=box.dataset.g,bs=[];G[g].forEach(function(t,i){var b=el("button","chip",t);b.setAttribute("aria-pressed",i===0);b.onclick=function(){sel[g]=i;bs.forEach(function(x,k){x.setAttribute("aria-pressed",k===i)})};box.appendChild(b);bs.push(b)})});
+$$("[data-g]").forEach(function(box){
+  var g=box.dataset.g,bs=[];
+  G[g].forEach(function(t,i){
+    var b=el("button","chip",t);b.type="button";b.setAttribute("aria-pressed",i===0);
+    b.onclick=function(){sel[g]=i;bs.forEach(function(x,k){x.setAttribute("aria-pressed",k===i)})};
+    box.appendChild(b);bs.push(b);
+  });
+});
 
-/* AI */
-var sample=null;
-try{if(window.claude&&claude.use)claude.use("sample").then(function(s){sample=s}).catch(function(){})}catch(e){}
-function ctx(){return "Business: "+P.name+" ("+P.type+") in "+(P.city||"India")+". Sells: "+P.product+". Customers now: "+(P.aud||"unknown")+". Monthly marketing budget: Rs "+(P.budget||"0")+"."}
-function ready(o){if(!P.name||!P.product){o.replaceChildren(el("div","msg warn","Save your business profile in step 1 first."));return false}return true}
-function ask(btn,prompt,fb){btn.disabled=true;var old=btn.textContent;btn.textContent="Working…";
-  var p=sample?sample(prompt).then(function(r){return JSON.parse(r.text.replace(/```json|```/g,"").trim())}).catch(function(){return null}):Promise.resolve(null);
-  return p.then(function(d){btn.disabled=false;btn.textContent=old;return d?{d:d,ai:true}:{d:fb(),ai:false}})}
-function note(o,ai){o.appendChild(el("div","msg",ai?"Written by AI for your business. Edit before posting.":"AI is off, so these are simple templates. Reload and allow AI access for tailored results."))}
-function cp(t){var b=el("button","btn alt sm","Copy");b.onclick=function(){try{navigator.clipboard.writeText(t).then(function(){b.textContent="Copied"})}catch(e){b.textContent="Copy by hand"}};return b}
+/* Regional language local templates */
+var LANG_TPL={
+  Hindi:{
+    c:function(nm,city,prod,g){return[
+      nm+(city?" ("+city+")":"")+" में ताज़ा "+prod+" अब उपलब्ध है! आज ही ऑर्डर करने के लिए मैसेज करें। 🎉",
+      g+" — "+nm+" पर खास पेशकश। अपने परिवार के लिए अभी बुक करें! 😊",
+      "प्यार और शुद्धता के साथ तैयार "+prod+"। "+nm+" से इस हफ्ते ज़रूर आज़माएँ। ❤️"
+    ]},
+    offers:[
+      {offer:"पहले ऑर्डर पर 10% की छूट",why:"नए ग्राहकों को बिना झिझक पहली बार खरीदने के लिए प्रोत्साहित करता है।"},
+      {offer:"2 के साथ छोटा सरप्राइज़ ट्रीट मुफ्त",why:"औसत ऑर्डर मूल्य को कम लागत में बढ़ाता है।"},
+      {offer:"दोस्त को रेफर करें, दोनों को 5% छूट",why:"मौजूदा ग्राहकों से नए स्थानीय ग्राहक लाता है।"},
+      {offer:"केवल वीकेंड स्पेशल कॉम्बो पैक",why:"तुरंत ऑर्डर करने की वजह देता है।"}
+    ]
+  },
+  Kannada:{
+    c:function(nm,city,prod,g){return[
+      nm+(city?" ("+city+")":"")+" ನಲ್ಲಿ ತಾಜಾ "+prod+" ಈಗ ಲಭ್ಯ! ಇಂದೇ ಆರ್ಡರ್ ಮಾಡಲು ಮೆಸೇಜ್ ಮಾಡಿ. 🎉",
+      g+" — "+nm+" ನಲ್ಲಿ ವಿಶೇಷ ಕೊಡುಗೆ. ವಾರಾಂತ್ಯದ ಆರ್ಡರ್‌ಗಾಗಿ ಈಗಲೇ ಬುಕ್ ಮಾಡಿ! 😊",
+      "ಪ್ರೀತಿ ಮತ್ತು ಗುಣಮಟ್ಟದೊಂದಿಗೆ ತಯಾರಿಸಿದ "+prod+". "+nm+" ನಿಂದ ಈ ವಾರ ಟ್ರೈ ಮಾಡಿ. ❤️"
+    ]},
+    offers:[
+      {offer:"ಮೊದಲ ಆರ್ಡರ್ ಮೇಲೆ 10% ರಿಯಾಯಿತಿ",why:"ಹೊಸ ಗ್ರಾಹಕರಿಗೆ ಮೊದಲ ಬಾರಿಗೆ ಪ್ರಯತ್ನಿಸಲು ಸುಲಭವಾಗುತ್ತದೆ."},
+      {offer:"2 ಕೊಂಡರೆ 1 ಪುಟ್ಟ ಸಿಹಿ ಉಚಿತ",why:"ಪ್ರತಿ ಗ್ರಾಹಕರ ಆರ್ಡರ್ ಮೌಲ್ಯವನ್ನು ಹೆಚ್ಚಿಸುತ್ತದೆ."},
+      {offer:"ಸ್ನೇಹಿತರಿಗೆ ತಿಳಿಸಿ, ಇಬ್ಬರಿಗೂ 5% ಉಳಿತಾಯ",why:"ಕಡಿಮೆ ವೆಚ್ಚದಲ್ಲಿ ಹೊಸ ಗ್ರಾಹಕರನ್ನು ತರುತ್ತದೆ."},
+      {offer:"ವಾರಾಂತ್ಯದ ವಿಶೇಷ ಕಾಂಬೋ ಬೆಲೆ",why:"ತಕ್ಷಣ ಆರ್ಡರ್ ಮಾಡಲು ಉತ್ತೇಜನ ನೀಡುತ್ತದೆ."}
+    ]
+  },
+  Telugu:{
+    c:function(nm,city,prod,g){return[
+      nm+(city?" ("+city+")":"")+" లో తాజా "+prod+" ఇప్పుడు సిద్ధంగా ఉంది! ఈరోజే ఆర్డర్ చేయడానికి మెసేజ్ చేయండి. 🎉",
+      g+" — "+nm+" లో ప్రత్యేక ఆఫర్. మీ ఆర్డర్ ఇప్పుడే బుక్ చేసుకోండి! 😊",
+      "శుభ్రత మరియు ప్రేమతో తయారైన "+prod+". "+nm+" నుండి ఈ వారం తప్పక ట్రై చేయండి. ❤️"
+    ]},
+    offers:[
+      {offer:"మొదటి ఆర్డర్ పై 10% తగ్గింపు",why:"కొత్త కస్టమర్లు నమ్మకంతో ఆర్డర్ చేయడానికి సహాయపడుతుంది."},
+      {offer:"2 కొంటే చిన్న ట్రీట్ ఉచితం",why:"ప్రతి ఆర్డర్ విలువను పెంచుతుంది."},
+      {offer:"స్నేహితులకు సూచించండి, ఇద్దరికీ 5% ఆదా",why:"తక్కువ ఖర్చుతో కొత్త కస్టమర్లను తీసుకువస్తుంది."},
+      {offer:"వీకెండ్ స్పెషಲ್ కాంబో ప్యాక్",why:"వెంటనే ఆర్డర్ చేయడానికి కారణం ఇస్తుంది."}
+    ]
+  },
+  Tamil:{
+    c:function(nm,city,prod,g){return[
+      nm+(city?" ("+city+")":"")+" இல் புதிய "+prod+" இப்போது கிடைக்கிறது! இன்றே ஆர்டர் செய்ய மெசேஜ் அனுப்புங்கள். 🎉",
+      g+" — "+nm+" சிறப்பு சலுகை. உங்கள் ஆர்டரை இப்போதே பதிவு செய்யுங்கள்! 😊",
+      "அன்போடும் தரத்தோடும் தயாரிக்கப்பட்ட "+prod+". "+nm+" இல் இந்த வாரம் சுவைத்துப் பாருங்கள். ❤️"
+    ]},
+    offers:[
+      {offer:"முதல் ஆர்டருக்கு 10% தள்ளுபடி",why:"புதிய வாடிக்கையாளர்கள் தயக்கமின்றி வாங்க உதவும்."},
+      {offer:"2 வாங்கினால் ஒரு சிறிய இனிப்பு இலவசம்",why:"ஒரு ஆர்டரின் மதிப்பை எளிதாக உயர்த்தும்."},
+      {offer:"நண்பருக்கு பரிந்துரைத்தால் இருவருக்கும் 5% தள்ளுபடி",why:"குறைந்த செலவில் புதிய வாடிக்கையாளர்களை கொண்டு வரும்."},
+      {offer:"வார இறுதி சிறப்பு காம்போ விலை",why:"உடனடியாக ஆர்டர் செய்ய தூண்டும்."}
+    ]
+  }
+};
+
+/* AI helpers for steps 1-4 */
+function lang(){return $("#tool-lang").value||P.lang||"English"}
+function ctx(){
+  return "Business: "+P.name+" ("+P.type+") in "+(P.city||"India")+". Sells: "+P.product+". Customers now: "+(P.aud||"unknown")+". Monthly marketing budget: Rs "+(P.budget||"0")+". Output language: "+lang()+".";
+}
+function ready(o){
+  if(!P.name||!P.product){
+    o.replaceChildren(el("div","msg warn","Save your business profile in step 1 first."));
+    return false;
+  }
+  return true;
+}
+function ask(btn,prompt,fb,check){
+  btn.disabled=true;var old=btn.textContent;btn.textContent="Working…";
+  return window.mmAI([{role:"user",content:prompt}]).then(function(t){
+    var d=window.mmParseJSON(t);
+    if(!d||typeof d!=="object"||(check&&!check(d)))throw new Error("bad_shape");
+    return d;
+  }).catch(function(e){if(!window.__aiErr)window.__aiErr=(e&&e.code)||"ai";return null}).then(function(d){
+    btn.disabled=false;btn.textContent=old;
+    return d?{d:d,ai:true}:{d:fb(),ai:false};
+  });
+}
+function note(o,ai,retryFn){
+  var box=el("div","msg");box.lang="en";
+  box.appendChild(el("span","",ai?"Written by live AI in "+lang()+". Edit before posting.":window.mmAIMsg()+" Showing dynamic drafts in "+lang()+"."));
+  if(!ai&&retryFn){
+    var rb=el("button","btn alt sm","Retry AI");rb.type="button";rb.onclick=retryFn;
+    box.appendChild(rb);
+  }
+  o.appendChild(box);
+}
+function cp(t){var b=el("button","btn alt sm","Copy");b.type="button";b.onclick=function(){mmCopy(t,b,"Copy")};return b}
 function list(h,items){var c=el("div","card");c.appendChild(el("h3","",h));var u=el("ul","plain");items.forEach(function(x){u.appendChild(el("li","",x))});c.appendChild(u);return c}
-function run(i,prompt,fb,render){var b=$("#g"+i),o=$("#o"+i);if(i<4&&!ready(o))return;
-  ask(b,prompt,fb).then(function(r){o.replaceChildren();render(o,r.d);note(o,r.ai);mark(i);nxt(o,i)})}
+function run(i,prompt,fb,check,render,onSave){
+  var b=$("#g"+i),o=$("#o"+i);if(i<4&&!ready(o))return;
+  var go=function(){
+    ask(b,prompt,fb,check).then(function(r){
+      o.replaceChildren();render(o,r.d);o.lang=({Hindi:"hi",Kannada:"kn",Telugu:"te",Tamil:"ta"})[lang()]||"en";note(o,r.ai,go);mark(i);nxt(o,i);
+      if(onSave)onSave(r.d);
+    });
+  };
+  go();
+}
 
-$("#g1").onclick=function(){var g=G.goal[sel.goal],t=G.tone[sel.tone],nm=P.name||"";
-  run(1,ctx()+" Goal: "+g+". Tone: "+t+'. Return ONLY JSON: {"captions":[3 short social media captions with emojis and a call to action],"hashtags":[8 hashtags]}',
-  function(){return{captions:["Fresh at "+nm+(P.city?" in "+P.city:"")+": "+(P.product||"").split(/[,.]/)[0]+". Order today! 🎉",g+" at "+nm+". Message us to order. 😊","Made with care for our neighbours. Try "+nm+" this week. ❤️"],hashtags:["#"+nm.replace(/\W/g,""),"#SupportLocal","#SmallBusiness"]}},
-  function(o,d){(d.captions||[]).forEach(function(c,i){var k=el("div","card");k.appendChild(el("h3","","Caption "+(i+1)));k.appendChild(el("p","",c));k.appendChild(cp(c));o.appendChild(k)});
-    var h=el("div","card");h.appendChild(el("h3","","Hashtags"));h.appendChild(el("p","",(d.hashtags||[]).join(" ")));o.appendChild(h)})};
+$("#g1").onclick=function(){
+  var g=G.goal[sel.goal],t=G.tone[sel.tone],nm=P.name||"",L=lang(),tag=nm.replace(/\W/g,""),prod=(P.product||"").split(/[,.]/)[0];
+  var langInst=L==="English"?"":" Write the captions in "+L+" (native script, natural local tone).";
+  run(1,ctx()+" Goal: "+g+". Tone: "+t+"."+langInst+' Return ONLY JSON: {"captions":[3 short social media captions with emojis and a call to action],"hashtags":[8 hashtags]}',
+  function(){
+    var tags=["#SupportLocal","#SmallBusiness"];if(tag)tags.unshift("#"+tag);
+    var caps=LANG_TPL[L]?LANG_TPL[L].c(nm,P.city,prod,g):[
+      "Fresh at "+nm+(P.city?" in "+P.city:"")+": "+prod+". Order today! 🎉",
+      g+" at "+nm+". Message us to order. 😊",
+      "Made with care for our neighbours. Try "+nm+" this week. ❤️"
+    ];
+    return{captions:caps,hashtags:tags};
+  },
+  function(d){return Array.isArray(d.captions)&&d.captions.length>=1},
+  function(o,d){
+    d.captions.forEach(function(c,i){var k=el("div","card");k.appendChild(el("h3","","Caption "+(i+1)));k.appendChild(el("p","",c));k.appendChild(cp(c));o.appendChild(k)});
+    var h=el("div","card");h.appendChild(el("h3","","Hashtags"));h.appendChild(el("p","",(d.hashtags||[]).join(" ")));o.appendChild(h);
+  },
+  function(d){saveCampaignItem("captions",P.name+" — Captions ("+g+")",(d.captions[0]||"").slice(0,110),d.captions,"Instagram")});
+};
 
-$("#g2").onclick=function(){run(2,ctx()+' Return ONLY JSON: {"summary":"one sentence campaign idea","days":[7 items {"day":"Day 1","platform":"","idea":""}],"segments":[3 items {"name":"","who":"","how":"how to reach them"}]}',
-  function(){var d=[["Instagram","Show your best product with a clear price"],["WhatsApp status","Share an offer with existing customers"],["Instagram","Show how you make or serve it"],["Facebook","Ask neighbours what they want next"],["Instagram","Post a customer photo or review"],["WhatsApp status","Last-day reminder for your offer"],["Instagram","Thank customers, announce next week"]];
-    return{summary:"A one-week push to win first-time buyers and bring back repeat customers.",days:d.map(function(x,i){return{day:"Day "+(i+1),platform:x[0],idea:x[1]}}),segments:[{name:"Nearby families",who:"Households within a few km",how:"Local Facebook groups and WhatsApp status"},{name:"Students and young adults",who:"Ages 18–25 following food and lifestyle pages",how:"Instagram reels and stories"},{name:"Repeat customers",who:"People who ordered before",how:"A direct WhatsApp message"}]}},
-  function(o,d){var s=el("div","card");s.appendChild(el("h3","","Campaign idea"));s.appendChild(el("p","",d.summary||""));o.appendChild(s);
-    var c=el("div","card");c.appendChild(el("h3","","7-day plan"));(d.days||[]).forEach(function(x){var p=el("p");p.appendChild(el("span","tag",x.day));p.appendChild(document.createTextNode(x.platform+": "+x.idea));c.appendChild(p)});o.appendChild(c);
-    var g=el("div","card");g.appendChild(el("h3","","Customer groups to target"));(d.segments||[]).forEach(function(x){var p=el("p");p.appendChild(el("b","",x.name+": "));p.appendChild(document.createTextNode(x.who+". Reach them through: "+x.how));g.appendChild(p)});o.appendChild(g)})};
+$("#g2").onclick=function(){
+  var L=lang(),langInst=L==="English"?"":" Write summary, ideas, and segment descriptions in "+L+".";
+  run(2,ctx()+langInst+' Return ONLY JSON: {"summary":"one sentence campaign idea","days":[7 items {"day":"Day 1","platform":"","idea":""}],"segments":[3 items {"name":"","who":"","how":"how to reach them"}]}',
+  function(){
+    var d=[["Instagram","Show "+((P.product||"your best item").split(",")[0])+" with a clear price"],["WhatsApp status","Share a limited-time offer with past buyers"],["Instagram","Show how you make or prepare it for "+P.name],["Facebook","Ask "+(P.city||"local")+" neighbours what they want next"],["Instagram","Post a customer photo or review"],["WhatsApp status","Last-day reminder for this week's offer"],["Instagram","Thank customers and preview next week"]];
+    return{summary:"A one-week "+L+" push for "+P.name+" to win first-time buyers and repeat orders.",days:d.map(function(x,i){return{day:"Day "+(i+1),platform:x[0],idea:x[1]}}),segments:[{name:"Nearby families",who:"Households within a few km in "+(P.city||"your area"),how:"Local Facebook groups and WhatsApp status"},{name:"Students and young adults",who:"Ages 18–25 following food and lifestyle pages",how:"Instagram reels and stories"},{name:"Repeat customers",who:P.aud||"People who ordered before",how:"A direct WhatsApp message"}]};
+  },
+  function(d){return Array.isArray(d.days)&&d.days.length>=1},
+  function(o,d){
+    var s=el("div","card");s.appendChild(el("h3","","Campaign idea"));s.appendChild(el("p","",d.summary||""));o.appendChild(s);
+    var c=el("div","card");c.appendChild(el("h3","","7-day plan"));d.days.forEach(function(x){var p=el("p");p.appendChild(el("span","tag",x.day));p.appendChild(document.createTextNode(" "+x.platform+": "+x.idea));c.appendChild(p)});o.appendChild(c);
+    var g=el("div","card");g.appendChild(el("h3","","Customer groups to target"));(d.segments||[]).forEach(function(x){var p=el("p");p.appendChild(el("b","",x.name+": "));p.appendChild(document.createTextNode(x.who+". Reach them through: "+x.how));g.appendChild(p)});o.appendChild(g);
+  },
+  function(d){
+    var lines=d.days.map(function(x){return x.day+" ("+x.platform+"): "+x.idea});
+    saveCampaignItem("plan",P.name+" — 7-Day Plan",d.summary||"7-day campaign plan",lines,(d.days[0]&&d.days[0].platform)||"Instagram");
+  });
+};
 
-$("#g3").onclick=function(){run(3,ctx()+' Return ONLY JSON: {"offers":[4 items {"offer":"one sentence offer or discount","why":"why it suits this business and budget"}]}',
-  function(){return{offers:[{offer:"10% off the first order",why:"Lowers the risk for new customers."},{offer:"Buy 2, get a small treat free",why:"Raises how much each customer spends."},{offer:"Refer a friend, both get 5% off",why:"Brings new people at almost no cost."},{offer:"Weekend-only bundle price",why:"Creates a reason to order now."}]}},
-  function(o,d){(d.offers||[]).forEach(function(x){var k=el("div","card");k.appendChild(el("h3","",x.offer));k.appendChild(el("p","",x.why));o.appendChild(k)})})};
+$("#g3").onclick=function(){
+  var L=lang(),langInst=L==="English"?"":" Write the offers and explanations in "+L+".";
+  run(3,ctx()+langInst+' Return ONLY JSON: {"offers":[4 items {"offer":"one sentence offer or discount","why":"why it suits this business and budget"}]}',
+  function(){
+    var listOffers=LANG_TPL[L]?LANG_TPL[L].offers:[
+      {offer:"10% off the first order at "+P.name,why:"Lowers the risk for new customers."},
+      {offer:"Buy 2, get a small treat free",why:"Raises how much each customer spends within your ₹"+(P.budget||"2000")+" budget."},
+      {offer:"Refer a friend, both get 5% off",why:"Brings new people in "+(P.city||"your area")+" at almost no cost."},
+      {offer:"Weekend-only bundle price",why:"Creates a reason to order now."}
+    ];
+    return{offers:listOffers};
+  },
+  function(d){return Array.isArray(d.offers)&&d.offers.length>=1},
+  function(o,d){d.offers.forEach(function(x){var k=el("div","card");k.appendChild(el("h3","",x.offer));k.appendChild(el("p","",x.why));o.appendChild(k)})},
+  function(d){saveCampaignItem("offers",P.name+" — Offers",d.offers.map(function(x){return x.offer}).slice(0,2).join(" · "),d.offers.map(function(x){return x.offer+" — "+x.why}),"WhatsApp")});
+};
 
-/* improve */
-var rows=$("#rows"),I=[];
-for(var w=1;w<=4;w++){var tr=el("tr");tr.appendChild(el("td","","Week "+w));var r=[];for(var j=0;j<3;j++){var td=el("td"),n=el("input");n.type="number";n.min="0";n.setAttribute("aria-label","Week "+w+" "+["reach","clicks","orders"][j]);td.appendChild(n);tr.appendChild(td);r.push(n)}I.push(r);rows.appendChild(tr)}
-$("#sd").onclick=function(){[[400,24,3],[620,38,5],[900,45,6],[1100,70,12]].forEach(function(v,a){v.forEach(function(x,b){I[a][b].value=x})})};
-$("#g4").onclick=function(){var o=$("#o4"),b=this;var D=I.map(function(r){return r.map(function(i){return Number(i.value)||0})});
-  var T=D.reduce(function(a,r){return[a[0]+r[0],a[1]+r[1],a[2]+r[2]]},[0,0,0]);
-  if(!T[0]){o.replaceChildren(el("div","msg warn","Enter at least one week of numbers, or use the sample numbers."));return}
-  var ctr=T[1]/T[0]*100,cv=T[1]?T[2]/T[1]*100:0;
-  ask(b,(P.name?ctx()+" ":"")+"Four weeks of results as [reach, clicks, orders]: "+JSON.stringify(D)+'. Return ONLY JSON: {"tips":[4 plain-language specific improvements for a small business owner]}',
-  function(){return{tips:[ctr<4?"Few people click after seeing posts. Add a clear call to action like “Message us to order” and a price to every post.":"People are clicking. Repeat the style of your best-performing posts.",cv<15?"Many enquiries don’t become orders. Reply faster and offer a small first-order discount.":"Enquiries turn into orders well. Try a slightly bigger bundle.",D[3][0]>D[0][0]?"Reach is growing week by week. Keep your posting pace.":"Reach is flat or falling. Post more often and try short videos.","Ask happy customers for a photo or review and share it. It builds trust cheaply."]}}).then(function(r){
-    o.replaceChildren();var s=el("div","stats");
-    [[T[0],"people reached"],[ctr.toFixed(1)+"%","clicked or enquired"],[cv.toFixed(1)+"%","of those ordered"],[T[2],"orders"]].forEach(function(x){var c=el("div","card");c.appendChild(el("b","",String(x[0])));c.appendChild(el("span","",x[1]));s.appendChild(c)});o.appendChild(s);
-    var mx=Math.max.apply(null,D.map(function(r){return r[0]}))||1,bc=el("div","card");bc.appendChild(el("h3","","People reached each week"));var bs=el("div","bars");
-    D.forEach(function(r,i){var d=el("div");d.tabIndex=0;d.style.height="6px";d.appendChild(el("em","",String(r[0])));d.appendChild(el("span","","W"+(i+1)));bs.appendChild(d);setTimeout(function(){d.style.height=Math.max(6,r[0]/mx*100)+"%"},60)});bc.appendChild(bs);o.appendChild(bc);
-    o.appendChild(list("What to improve next",r.d.tips||[]));note(o,r.ai);mark(4)})};
+/* Manual snapshot button */
+$("#save-snap").onclick=function(){
+  var b=this,any=false;
+  var blocks=[];
+  [["Posts","#o1"],["7-day plan","#o2"],["Offers","#o3"]].forEach(function(x){
+    var e=$(x[1]);if(!e)return;
+    var pts=Array.prototype.map.call(e.querySelectorAll(".card h3, .card p"),function(n){return n.textContent.trim()}).filter(Boolean);
+    if(pts.length){any=true;blocks.push(x[0]+":\n"+pts.join("\n"))}
+  });
+  if(!any){b.textContent="Generate a step first";setTimeout(function(){b.textContent="Save to dashboard"},1800);return}
+  saveCampaignItem("snapshot",(P.name||"My Business")+" — Full Plan",blocks.length+" sections saved",blocks,"Instagram & WhatsApp");
+  b.textContent="Saved ✓";setTimeout(function(){b.textContent="Save to dashboard"},1800);
+};
+
+/* Improve / Analytics with strict validation */
+var rows=$("#rows");
+var cols=["reach","clicks","enquiries","orders"];
+for(var w=1;w<=4;w++){
+  var tr=el("tr");tr.appendChild(el("td","","Week "+w));
+  var r=[];
+  for(var j=0;j<4;j++){
+    var td=el("td"),n=el("input");n.type="number";n.min="0";n.step="1";
+    n.setAttribute("aria-label","Week "+w+" "+cols[j]);
+    td.appendChild(n);tr.appendChild(td);r.push(n);
+  }
+  I.push(r);rows.appendChild(tr);
+}
+var SAMPLE_WEEKS=[[400,32,18,4],[620,48,28,7],[900,68,36,9],[1100,92,52,15]];
+$("#sd").onclick=function(){SAMPLE_WEEKS.forEach(function(v,a){v.forEach(function(x,b){I[a][b].value=x})})};
+
+function validateWeeks(){
+  var errs=[],D=[];
+  for(var i=0;i<4;i++){
+    var row=I[i].map(function(inp){return inp.value.trim()===""?0:Number(inp.value)});
+    if(row.some(function(v){return !isFinite(v)||v<0||!Number.isInteger(v)})){
+      errs.push("Week "+(i+1)+": Values must be whole numbers (0 or higher).");continue;
+    }
+    var reach=row[0],clicks=row[1],enq=row[2],orders=row[3];
+    if(clicks>reach)errs.push("Week "+(i+1)+": Clicks ("+clicks+") cannot exceed reach ("+reach+").");
+    if(enq>reach)errs.push("Week "+(i+1)+": Enquiries ("+enq+") cannot exceed reach ("+reach+").");
+    if(orders>clicks&&orders>enq)errs.push("Week "+(i+1)+": Orders ("+orders+") cannot exceed clicks ("+clicks+") or enquiries ("+enq+").");
+    D.push(row);
+  }
+  return{D:D,errs:errs};
+}
+
+function renderAnalytics(D,tips,isAI,retryFn){
+  var o=$("#o4");o.replaceChildren();
+  var T=D.reduce(function(a,r){return[a[0]+r[0],a[1]+r[1],a[2]+r[2],a[3]+r[3]]},[0,0,0,0]);
+  var ctr=T[0]?(T[1]/T[0]*100):0;
+  var leads=T[2]||T[1];
+  var cv=leads?(T[3]/leads*100):0;
+  var s=el("div","stats");
+  [[T[0].toLocaleString("en-IN"),"people reached"],[ctr.toFixed(1)+"%","click-through rate ("+T[1]+")"],[T[2],"enquiries"],[cv.toFixed(1)+"%","lead-to-order ("+T[3]+" orders)"]].forEach(function(x){
+    var c=el("div","card");c.appendChild(el("b","",String(x[0])));c.appendChild(el("span","",x[1]));s.appendChild(c);
+  });
+  o.appendChild(s);
+  var mx=Math.max.apply(null,D.map(function(r){return r[0]}))||1,bc=el("div","card");
+  bc.appendChild(el("h3","","People reached each week"));
+  var bs=el("div","bars");
+  D.forEach(function(r,i){
+    var d=el("div");d.tabIndex=0;d.setAttribute("aria-label","Week "+(i+1)+": "+r[0]+" reached");d.style.height="6px";
+    d.appendChild(el("em","",String(r[0])));d.appendChild(el("span","","W"+(i+1)));bs.appendChild(d);
+    setTimeout(function(){d.style.height=Math.max(6,r[0]/mx*100)+"%"},60);
+  });
+  bc.appendChild(bs);o.appendChild(bc);
+  o.appendChild(list("What to improve next",tips));
+  note(o,isAI,retryFn);
+  mark(4);
+}
+
+$("#g4").onclick=function(){
+  var o=$("#o4"),b=this;
+  var v=validateWeeks();
+  if(v.errs.length){o.replaceChildren(el("div","msg warn",v.errs.join(" ")));return}
+  var D=v.D;
+  var T=D.reduce(function(a,r){return[a[0]+r[0],a[1]+r[1],a[2]+r[2],a[3]+r[3]]},[0,0,0,0]);
+  if(!T[0]){o.replaceChildren(el("div","msg warn","Enter at least one week of reach numbers, or use the sample numbers."));return}
+  mmUserData.save({weeks:D});renderDashboard();
+  var ctr=T[1]/T[0]*100,leads=T[2]||T[1],cv=leads?(T[3]/leads*100):0;
+  var runTips=function(){
+    ask(b,(P.name?ctx()+" ":"")+"Four weeks of results as [reach, clicks, enquiries, orders]: "+JSON.stringify(D)+'. Return ONLY JSON: {"tips":[4 plain-language specific improvements for a small business owner]}',
+    function(){return{tips:[
+      ctr<4?"Click rate is under 4%. Add a clear call to action like “Message us to order” and a price to every post.":"Click rate is healthy ("+ctr.toFixed(1)+"%). Repeat the format of your highest-click posts.",
+      cv<15?"Many enquiries aren’t converting yet. Reply within 15 minutes and offer a small first-order incentive.":"Enquiries convert well ("+cv.toFixed(1)+"%). Test a slightly higher-value bundle.",
+      D[3][0]>D[0][0]?"Reach grew from "+D[0][0]+" to "+D[3][0]+". Keep your current posting cadence.":"Reach is flat or falling. Post 3 short behind-the-scenes Reels this week.",
+      "Share customer photos and reviews in Stories — social proof lowers buyer hesitation at zero extra ad cost."
+    ]}},
+    function(d){return Array.isArray(d.tips)&&d.tips.length>=1}).then(function(r){
+      renderAnalytics(D,r.d.tips,r.ai,runTips);
+    });
+  };
+  runTips();
+};
+
+/* Per-user load / reset / demo loader */
+window.mmLoadUserState=function(){
+  done={};$("#pf").style.width="0%";$("#pt").textContent="0 of 5 steps done";
+  var ud=mmUserData.load();
+  P=Object.assign({},ud.profile);
+  F.forEach(function(k){
+    var inp=$("#f-"+k);if(!inp)return;
+    if(k==="budget")inp.value=P[k]!==undefined&&P[k]!==""?P[k]:"2000";
+    else if(k==="type")inp.value=P[k]||"Café or restaurant";
+    else if(k==="lang")inp.value=P[k]||"English";
+    else inp.value=P[k]||"";
+  });
+  $("#tool-lang").value=$("#f-lang").value||"English";
+  pv();
+  var weeks=ud.weeks||[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+  weeks.forEach(function(r,a){r.forEach(function(x,b){if(I[a]&&I[a][b])I[a][b].value=x||""})});
+  ["#o1","#o2","#o3","#o4"].forEach(function(id){$(id).replaceChildren()});
+  $("#save-msg").hidden=true;
+  renderDashboard();
+};
+
+window.mmLoadDemoState=function(){
+  var demoProf={
+    name:"Asha’s Home Bakery",
+    type:"Home-based food business",
+    city:"Bengaluru",
+    lang:"English",
+    budget:"5000",
+    spent:"3200",
+    product:"Eggless cakes from ₹500, cupcake box of 6 for ₹300",
+    aud:"Nearby families, college students, office teams"
+  };
+  var demoCaps=[
+    "Weekend plans sorted 🎂 Fresh eggless cakes from ₹500, baked to order in Bengaluru. Message us by Friday to book yours!",
+    "Craving something sweet? Cupcake box of 6 for ₹300 — fresh out of the oven at Asha’s Home Bakery! 😊",
+    "Made with care for our Bengaluru neighbours. Order custom birthday & celebration cakes this week. ❤️"
+  ];
+  var demoDays=[
+    {day:"Day 1",platform:"Instagram",idea:"Reel: Fresh chocolate truffle cake frosting with ₹500 starting price"},
+    {day:"Day 2",platform:"WhatsApp",idea:"Status: 10% off first weekend order for local families"},
+    {day:"Day 3",platform:"Instagram",idea:"Carousel: Cupcake box of 6 (₹300) flavour close-ups"},
+    {day:"Day 4",platform:"Facebook",idea:"Local community post: Ask neighbours their favourite weekend flavour"},
+    {day:"Day 5",platform:"Instagram",idea:"Story: Share 3 happy customer birthday cake photos"},
+    {day:"Day 6",platform:"WhatsApp",idea:"Broadcast: Final reminder for Saturday delivery slots"},
+    {day:"Day 7",platform:"Instagram",idea:"Thank customers and tease next week's mango special"}
+  ];
+  var demoSegs=[
+    {name:"Nearby families",who:"Households within 5 km in Bengaluru",how:"Local Facebook groups and WhatsApp status"},
+    {name:"Students and young adults",who:"Ages 18–25 ordering for hostel birthdays",how:"Instagram Reels and Stories"},
+    {name:"Office teams",who:"Team leads booking Friday celebration cakes",how:"Direct WhatsApp catalogue links"}
+  ];
+  var demoOffers=[
+    {offer:"10% off your first cake order",why:"Lowers hesitation for new families trying your bakery."},
+    {offer:"Weekend combo: 1kg cake + 6 cupcakes at ₹750",why:"Lifts average order value while staying profitable."},
+    {offer:"Refer a friend, both get ₹50 off",why:"Brings local word-of-mouth orders at low cost."},
+    {offer:"Free birthday topper on pre-orders before Friday",why:"Drives early bookings so you can plan baking."}
+  ];
+  var demoSaved=[
+    {id:"demo-1",kind:"captions",title:"Asha’s Home Bakery — Weekend Cake Launch",lang:"English",platform:"Instagram",summary:demoCaps[0].slice(0,110),blocks:demoCaps,date:"Demo"},
+    {id:"demo-2",kind:"plan",title:"Asha’s Home Bakery — 7-Day Campaign",lang:"English",platform:"WhatsApp",summary:"A one-week push to win first-time weekend buyers and repeat office orders.",blocks:demoDays.map(function(x){return x.day+" ("+x.platform+"): "+x.idea}),date:"Demo"},
+    {id:"demo-3",kind:"offers",title:"Asha’s Home Bakery — Launch Offers",lang:"English",platform:"Instagram",summary:"10% off first order · Weekend cupcake + cake combo",blocks:demoOffers.map(function(x){return x.offer+" — "+x.why}),date:"Demo"}
+  ];
+  mmUserData.save({profile:demoProf,weeks:SAMPLE_WEEKS,saved:demoSaved});
+  window.mmLoadUserState();
+
+  var o1=$("#o1");
+  demoCaps.forEach(function(c,i){var k=el("div","card");k.appendChild(el("h3","","Caption "+(i+1)));k.appendChild(el("p","",c));k.appendChild(cp(c));o1.appendChild(k)});
+  var h1=el("div","card");h1.appendChild(el("h3","","Hashtags"));h1.appendChild(el("p","","#AshasHomeBakery #BengaluruBakery #EgglessCakes #SupportLocal"));o1.appendChild(h1);
+  o1.appendChild(el("div","msg","Sample demo captions loaded. Click Write my posts to generate fresh AI drafts."));
+
+  var o2=$("#o2");
+  var s2=el("div","card");s2.appendChild(el("h3","","Campaign idea"));s2.appendChild(el("p","","A one-week push to win first-time weekend buyers and repeat office orders."));o2.appendChild(s2);
+  var c2=el("div","card");c2.appendChild(el("h3","","7-day plan"));demoDays.forEach(function(x){var p=el("p");p.appendChild(el("span","tag",x.day));p.appendChild(document.createTextNode(" "+x.platform+": "+x.idea));c2.appendChild(p)});o2.appendChild(c2);
+  var g2=el("div","card");g2.appendChild(el("h3","","Customer groups to target"));demoSegs.forEach(function(x){var p=el("p");p.appendChild(el("b","",x.name+": "));p.appendChild(document.createTextNode(x.who+". Reach them through: "+x.how));g2.appendChild(p)});o2.appendChild(g2);
+  o2.appendChild(el("div","msg","Sample demo plan loaded. Click Build my plan to regenerate with AI."));
+
+  var o3=$("#o3");
+  demoOffers.forEach(function(x){var k=el("div","card");k.appendChild(el("h3","",x.offer));k.appendChild(el("p","",x.why));o3.appendChild(k)});
+  o3.appendChild(el("div","msg","Sample demo offers loaded. Click Suggest offers to regenerate with AI."));
+
+  mark(0);mark(1);mark(2);mark(3);
+  renderAnalytics(SAMPLE_WEEKS,[
+    "Reach grew steadily from 400 to 1,100 (+175%). Keep 3 Instagram Reels per week.",
+    "Average click rate is 7.9% — strong hook performance on priced cake posts.",
+    "134 enquiries produced 35 orders (26.1% conversion). Test a WhatsApp broadcast for repeat birthdays.",
+    "Budget utilisation is 64% (₹3,200 of ₹5,000). Allocate ₹1,000 to local weekend boosts."
+  ],false);
+  pick(0);
+};
 })();
 </script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
 /* money flow background */
-var cv=$("#money"),cx=cv.getContext("2d"),W,H,dpr,S=[],Q=[],reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches,last=0;
+var cv=$("#money"),cx=cv.getContext("2d"),W,H,dpr,S=[],Q=[],reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches,last=0,raf=0;
 function build(){S=[];for(var i=0;i<5;i++)S.push({y:H*(.1+.2*i),a:26+i*9,k:.004+i*.0006,ph:i*1.4});
   var n=Math.max(22,Math.min(60,Math.round(W/22)));Q=[];
   for(var j=0;j<n;j++)Q.push({s:j%5,u:Math.random(),v:.00004+Math.random()*.00007,t:j%3,z:.8+Math.random()*.5})}
 function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);build();if(reduce)frame(0,true)}
 function pos(s,u,t){var x=u*(W+80)-40;return[x,s.y+s.a*Math.sin(x*s.k+s.ph+t*.0004)+s.a*.4*Math.sin(x*s.k*2.3+t*.0003)]}
 function rr(x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h)}
+function kick(){if(raf)cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame)}
 function frame(t,once){
-  var dt=once?0:Math.min(t-last,50);last=t;cx.clearRect(0,0,W,H);
+  raf=0;if(document.body.classList.contains("in")){cx.clearRect(0,0,W,H);last=0;return}var dt=once||!last?0:Math.min(t-last,50);last=t;cx.clearRect(0,0,W,H);
   S.forEach(function(s,i){cx.beginPath();for(var x=-40;x<=W+40;x+=16){var p=pos(s,(x+40)/(W+80),t);x===-40?cx.moveTo(p[0],p[1]):cx.lineTo(p[0],p[1])}
     cx.strokeStyle=i%2?"rgba(31,191,138,.22)":"rgba(62,139,255,.22)";cx.lineWidth=2;cx.stroke()});
   Q.forEach(function(q){q.u+=q.v*dt;if(q.u>1)q.u=0;var s=S[q.s],a=pos(s,q.u,t),b=pos(s,Math.min(q.u+.003,1.2),t);
@@ -447,76 +1111,222 @@ function frame(t,once){
     else if(q.t===1){cx.beginPath();cx.arc(0,0,9,0,6.3);cx.fillStyle="#F5B83D";cx.fill();cx.strokeStyle="#D18F12";cx.lineWidth=1.5;cx.stroke();cx.fillStyle="#6B4300";cx.font="700 10px Figtree,sans-serif";cx.fillText("₹",0,1)}
     else{cx.fillStyle="rgba(62,139,255,.75)";cx.font="700 18px Figtree,sans-serif";cx.fillText("₹",0,0)}
     cx.restore()});
-  if(!once&&!document.hidden)requestAnimationFrame(frame);else if(!once)last=0}
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&!reduce){last=performance.now();requestAnimationFrame(frame)}});
-window.addEventListener("resize",size);size();if(!reduce)requestAnimationFrame(frame);
+  if(!once&&!document.hidden)raf=requestAnimationFrame(frame);else if(!once)last=0}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!reduce)kick()});
+window.addEventListener("resize",size);size();if(!reduce)kick();
+new MutationObserver(function(){if(!reduce&&!document.body.classList.contains("in"))kick()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
 
-/* login and signup (browser-only prototype) */
-var mem={};function get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}}function set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}function del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}
-var users={};try{users=JSON.parse(get("mm-users")||"{}")}catch(e){}
-function hash(pw,em){if(!(window.crypto&&crypto.subtle))return Promise.resolve(btoa(unescape(encodeURIComponent(em+"|"+pw))));
-  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(em+"|"+pw)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
-function enter(u){$("#gate").hidden=true;$("#app").hidden=false;document.body.classList.add("in");$("#who").textContent="Hi, "+u.name.split(" ")[0];
-  var f=$("#f-name");if(f&&!f.value&&u.company){f.value=u.company;f.dispatchEvent(new Event("input"))}window.scrollTo(0,0)}
-function tab(up){$("#fin").hidden=up;$("#fup").hidden=!up;$("#t-in").setAttribute("aria-selected",!up);$("#t-up").setAttribute("aria-selected",up)}
-$("#t-in").onclick=function(){tab(false)};$("#t-up").onclick=function(){tab(true)};
+/* Auth with per-user random salt + PBKDF2-SHA-256 (100k iterations) + /api/auth support */
+var users={};try{users=JSON.parse(mmStore.get("mm-users")||"{}")}catch(e){}
+function toHex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+function makeSalt(){
+  if(window.crypto&&crypto.getRandomValues){var b=new Uint8Array(16);crypto.getRandomValues(b);return toHex(b)}
+  return Math.random().toString(16).slice(2)+Date.now().toString(16);
+}
+function hashPBKDF2(pw,salt){
+  if(!(window.crypto&&crypto.subtle&&crypto.subtle.importKey))return Promise.reject(new Error("crypto_unavailable"));
+  var enc=new TextEncoder();
+  return crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+    return crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:100000,hash:"SHA-256"},k,256);
+  }).then(toHex);
+}
+function verifyPassword(pw,em,u){return hashPBKDF2(pw,u.salt||"").then(function(h){return h===u.h})}
+
+function enter(u,isDemo){
+  $("#gate").hidden=true;$("#app").hidden=false;
+  document.body.classList.add("in");
+  $("#who").textContent="Hi, "+u.name.split(" ")[0];
+  if(window.mmLoadUserState)window.mmLoadUserState();
+  var f=$("#f-name");
+  if(f&&!f.value&&u.company){f.value=u.company;f.dispatchEvent(new Event("input"))}
+  if(isDemo&&window.mmLoadDemoState)window.mmLoadDemoState();
+  if(window.mmUpdateAIBadge)window.mmUpdateAIBadge();
+  window.scrollTo(0,0);
+}
+var tin=$("#t-in"),tup=$("#t-up");
+function tab(up){
+  $("#fin").hidden=up;$("#fup").hidden=!up;
+  tin.setAttribute("aria-selected",!up);tup.setAttribute("aria-selected",up);
+  tin.tabIndex=up?-1:0;tup.tabIndex=up?0:-1;
+}
+tin.onclick=function(){tab(false)};tup.onclick=function(){tab(true)};
+$("#auth-tabs").addEventListener("keydown",function(e){
+  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+  e.preventDefault();var next=document.activeElement===tin;tab(next);(next?tup:tin).focus();
+});
+
 var mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-$("#fup").onsubmit=function(e){e.preventDefault();var n=$("#su-n").value.trim(),em=$("#su-e").value.trim().toLowerCase(),r=$("#su-r").value,c=$("#su-c").value.trim(),p=$("#su-p").value,er=$("#su-err");
-  if(!n)return er.textContent="Enter your full name.";if(!mail.test(em))return er.textContent="Enter a valid work email.";if(!r)return er.textContent="Choose your marketing role.";if(!c)return er.textContent="Enter your company or brand.";
-  if(p.length<8)return er.textContent="Use a password with at least 8 characters.";if(!$("#su-k").checked)return er.textContent="Please confirm that you work in marketing.";
-  if(users[em])return er.textContent="An account with this email exists. Log in instead.";
-  er.textContent="";hash(p,em).then(function(h){users[em]={name:n,role:r,company:c,h:h};set("mm-users",JSON.stringify(users));set("mm-session",em);enter(users[em])})};
-$("#fin").onsubmit=function(e){e.preventDefault();var em=$("#li-e").value.trim().toLowerCase(),p=$("#li-p").value,er=$("#li-err");
+function mmServer(action,body){
+  if(location.protocol==="file:")return Promise.resolve(null);
+  return fetch("/api/auth",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:action},body||{}))})
+    .then(function(r){if(r.status===404||r.status===405)return null;return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,status:r.status,data:d}})},function(){return null});
+}
+function serverEnter(u){
+  users[u.email]={name:u.name,role:u.role,company:u.company,server:true};
+  mmStore.set("mm-users",JSON.stringify(users));
+  mmSess.set("mm-session",u.email);mmSess.set("mm-ts",String(Date.now()));
+  enter(users[u.email],false);
+}
+var COMMON=["password1","password123","12345678a","qwerty123","admin1234","letmein123","welcome123","iloveyou1"];
+function lockInfo(){try{return JSON.parse(mmStore.get("mm-lock")||"{}")}catch(e){return{}}}
+window.mmAuth={
+  passwordOK:function(p){return p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p)&&COMMON.indexOf(p.toLowerCase())<0},
+  fail:function(){var l=lockInfo();l.n=(l.n||0)+1;if(l.n>=5)l.until=Date.now()+30000*Math.pow(2,Math.min(l.n-5,4));mmStore.set("mm-lock",JSON.stringify(l))},
+  reset:function(){mmStore.del("mm-lock")},
+  lockLeft:function(){var l=lockInfo();return l.until&&l.until>Date.now()?Math.ceil((l.until-Date.now())/1000):0}
+};
+setInterval(function(){if(document.body.classList.contains("in")&&!mmUserEmail()){$("#out").click();$("#li-err").textContent="Session expired. Please log in again."}},30000);
+
+$("#fup").onsubmit=function(e){
+  e.preventDefault();
+  var n=$("#su-n").value.trim(),em=$("#su-e").value.trim().toLowerCase(),r=$("#su-r").value,c=$("#su-c").value.trim(),p=$("#su-p").value,er=$("#su-err");
+  if(!n)return er.textContent="Enter your full name.";
+  if(!mail.test(em))return er.textContent="Enter a valid work email.";
+  if(!r)return er.textContent="Choose your marketing role.";
+  if(!c)return er.textContent="Enter your company or brand.";
+  if(!mmAuth.passwordOK(p))return er.textContent="Use 8+ characters with letters and numbers, and avoid common passwords.";
+  if(!$("#su-k").checked)return er.textContent="Please confirm that you work in marketing.";
+  er.textContent="";
+  mmServer("signup",{name:n,email:em,role:r,company:c,password:p}).then(function(res){
+    if(res===null)return localSignup();
+    if(!res.ok)return er.textContent=res.data.error||"Could not sign up. Try again.";
+    serverEnter(res.data.user);
+  });
+  function localSignup(){
+    if(users[em])return er.textContent="Could not create an account with these details. Try logging in.";
+    var salt=makeSalt();
+    hashPBKDF2(p,salt).then(function(h){
+      users[em]={name:n,role:r,company:c,salt:salt,h:h};
+      mmStore.set("mm-users",JSON.stringify(users));
+      mmSess.set("mm-session",em);mmSess.set("mm-ts",String(Date.now()));
+      enter(users[em],false);
+    }).catch(function(){er.textContent="Secure sign-up needs HTTPS or localhost."});
+  }
+};
+
+$("#fin").onsubmit=function(e){
+  e.preventDefault();
+  var em=$("#li-e").value.trim().toLowerCase(),p=$("#li-p").value,er=$("#li-err");
   if(!mail.test(em)||!p)return er.textContent="Enter your email and password.";
-  if(!users[em])return er.textContent="No account found for this email. Sign up first.";
-  hash(p,em).then(function(h){if(h!==users[em].h)return er.textContent="Wrong password. Try again.";er.textContent="";set("mm-session",em);enter(users[em])})};
-$("#out").onclick=function(){del("mm-session");$("#app").hidden=true;$("#gate").hidden=false;document.body.classList.remove("in");$("#li-p").value="";window.scrollTo(0,0)};
-var ss=get("mm-session");if(ss&&users[ss])enter(users[ss]);
+  mmServer("login",{email:em,password:p}).then(function(res){
+    if(res===null)return localLogin();
+    if(!res.ok)return er.textContent=res.data.error||"Invalid email or password.";
+    er.textContent="";serverEnter(res.data.user);
+  });
+  function localLogin(){
+    var left=mmAuth.lockLeft();
+    if(left)return er.textContent="Too many attempts. Try again in "+left+" seconds.";
+    if(!users[em]||users[em].server){mmAuth.fail();return er.textContent="Invalid email or password."}
+    verifyPassword(p,em,users[em]).then(function(ok){
+      if(!ok){mmAuth.fail();return er.textContent="Invalid email or password."}
+      mmAuth.reset();er.textContent="";
+      mmSess.set("mm-session",em);mmSess.set("mm-ts",String(Date.now()));
+      enter(users[em],false);
+    }).catch(function(){er.textContent="Secure login needs HTTPS or localhost."});
+  }
+};
+
+function startDemo(){
+  var em="demo@marketmate.ai";
+  users[em]={name:"Asha (Demo)",role:"Business owner running my own marketing",company:"Asha’s Home Bakery",salt:"demo",h:"demo"};
+  mmStore.set("mm-users",JSON.stringify(users));
+  mmSess.set("mm-session",em);mmSess.set("mm-ts",String(Date.now()));
+  enter(users[em],true);
+}
+$("#demo-btn").onclick=startDemo;
+$("#hero-demo").onclick=function(){if(window.mmLoadDemoState)window.mmLoadDemoState()};
+$("#dash-demo").onclick=function(){if(window.mmLoadDemoState)window.mmLoadDemoState()};
+
+$("#out").onclick=function(){
+  mmServer("logout",{});
+  mmSess.del("mm-session");mmSess.del("mm-ts");
+  $("#app").hidden=true;$("#gate").hidden=false;
+  document.body.classList.remove("in");
+  $("#li-p").value="";$("#li-err").textContent="";$("#su-err").textContent="";
+  tab(false);window.scrollTo(0,0);
+};
+var ss=mmUserEmail();
+if(ss&&users[ss]&&!users[ss].server)enter(users[ss],false);
+else mmServer("me",{}).then(function(res){if(res&&res.ok&&res.data.user)serverEnter(res.data.user)});
 })();
 </script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},root=document.documentElement;
 var T=[["soft","Soft dark","#5AA2FF"],["light","Light","#3E8BFF"],["ocean","Ocean","#2EC4B6"],["dusk","Dusk","#A78BFA"]],bs=[];
-function setT(id){root.setAttribute("data-theme",id);try{localStorage.setItem("mm-theme",id)}catch(e){}bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===id)})}
+function setT(id){root.setAttribute("data-theme",id);mmStore.set("mm-theme",id);bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===id)})}
 var p=$("#thp"),btn=$("#thb");
-T.forEach(function(t){var b=document.createElement("button");b.dataset.t=t[0];var i=document.createElement("i");i.style.background=t[2];b.appendChild(i);b.appendChild(document.createTextNode(t[1]));b.onclick=function(){setT(t[0])};p.appendChild(b);bs.push(b)});
-var s="soft";try{s=localStorage.getItem("mm-theme")||"soft"}catch(e){}
+T.forEach(function(t){var b=document.createElement("button");b.type="button";b.dataset.t=t[0];var i=document.createElement("i");i.style.background=t[2];b.appendChild(i);b.appendChild(document.createTextNode(t[1]));b.onclick=function(){setT(t[0])};p.appendChild(b);bs.push(b)});
+var s=mmStore.get("mm-theme")||"soft";
 setT(T.some(function(t){return t[0]===s})?s:"soft");
 function tog(o){p.hidden=!o;btn.setAttribute("aria-expanded",o)}
 btn.onclick=function(e){e.stopPropagation();tog(p.hidden)};
 document.addEventListener("click",function(e){if(!p.hidden&&!p.contains(e.target))tog(false)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")tog(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden)tog(false)});
+
+/* AI Setup Modal */
+var dlg=$("#aikey-dlg"),inp=$("#aikey-inp"),err=$("#aikey-err");
+var lastF=null;
+function openKeyDlg(show){
+  if(show)lastF=document.activeElement;
+  dlg.hidden=!show;
+  if(!show&&lastF&&lastF.focus)lastF.focus();
+  if(show){inp.value=mmSess.get("mm-gemini-key")||"";err.textContent="";window.mmUpdateAIBadge();setTimeout(function(){inp.focus()},50)}
+}
+$("#aikey-btn").onclick=function(){openKeyDlg(true)};
+$("#aip-key").onclick=function(){openKeyDlg(true)};
+$("#aikey-x").onclick=function(){openKeyDlg(false)};
+dlg.addEventListener("keydown",function(e){if(e.key!=="Tab")return;var f=dlg.querySelectorAll("button,input"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+dlg.addEventListener("click",function(e){if(e.target===dlg)openKeyDlg(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!dlg.hidden)openKeyDlg(false)});
+$("#aikey-save").onclick=function(){
+  var k=inp.value.trim();
+  if(!k){err.textContent="Paste a Gemini API key first, or choose offline smart mode.";return}
+  mmSess.set("mm-gemini-key",k);err.textContent="";window.mmUpdateAIBadge();openKeyDlg(false);
+};
+$("#aikey-clear").onclick=function(){
+  mmSess.del("mm-gemini-key");inp.value="";err.textContent="";window.mmUpdateAIBadge();openKeyDlg(false);
+};
+window.mmUpdateAIBadge();
+
 $("#cpall").onclick=function(){var t="MarketMate AI plan\n",any=false;
-  [["Posts","#o1"],["7-day plan and customers","#o2"],["Offers","#o3"],["Results and tips","#o4"]].forEach(function(x){var e=$(x[1]);if(e&&e.textContent.trim()){any=true;t+="\n"+x[0]+"\n"+Array.prototype.map.call(e.children,function(c){return c.innerText}).join("\n")+"\n"}});
+  [["Posts","#o1"],["7-day plan and customers","#o2"],["Offers","#o3"],["Results and tips","#o4"]].forEach(function(x){
+    var e=$(x[1]);if(!e)return;
+    var parts=Array.prototype.map.call(e.querySelectorAll(".card"),function(c){
+      if(c.parentElement&&c.parentElement.classList.contains("stats")){
+        var bv=c.querySelector("b"),sv=c.querySelector("span");
+        return ((bv?bv.textContent:"")+" "+(sv?sv.textContent:"")).trim();
+      }
+      return Array.prototype.map.call(c.querySelectorAll("h3,p,li"),function(n){return n.textContent.replace(/\s+/g," ").trim()}).filter(Boolean).join("\n");
+    }).filter(Boolean);
+    if(parts.length){any=true;t+="\n"+x[0]+"\n"+parts.join("\n\n")+"\n"}
+  });
   var b=this;if(!any){b.textContent="Nothing to copy yet";setTimeout(function(){b.textContent="Copy my plan"},1800);return}
-  try{navigator.clipboard.writeText(t).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy my plan"},1800)})}catch(e){b.textContent="Copy not allowed here"}};
+  mmCopy(t,b,"Copy my plan")};
 })();
 </script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
-var sample=null;try{if(window.claude&&claude.use)claude.use("sample").then(function(s){sample=s}).catch(function(){})}catch(e){}
+var el=window.mmEl;
 var Q=["Why do my posts get no response?","What does a freelance social media manager cost?","How much should a local shop spend on Instagram ads?","How do I handle a bad online review?","My sales dropped this month. What should I check?","Which festival offers work for small shops?"];
 var hist=[],busy=false,chat=$("#chat"),q=$("#q"),send=$("#send");
 var INS="You are MarketMate, a practical marketing advisor for small businesses in India. Answer in plain, simple English in under 180 words, with clear next steps. For market rates (ad costs, freelancer or agency fees, influencer rates, tools), give rough ranges in rupees, say they are estimates that vary by city and season, and tell the user to confirm with current quotes. Never invent statistics or name sources you cannot verify. If asked something unrelated to marketing or running a small business, say you focus on marketing. Use short paragraphs or a simple dash list. Do not use markdown headers or bold.";
-function prof(){try{var p=JSON.parse(localStorage.getItem("mm-p")||"{}");if(p.name&&p.product)return "About the user's business: "+p.name+" ("+p.type+") in "+(p.city||"India")+", sells "+p.product+", monthly marketing budget Rs "+(p.budget||"unknown")+".\n\n"}catch(e){}return ""}
+function prof(){return window.mmBizContext(true)}
 function bubble(c,t){var b=el("div","m "+c,t);chat.appendChild(b);chat.scrollTop=chat.scrollHeight;return b}
-function copy(b,t){var x=el("button","btn alt sm","Copy answer");x.onclick=function(){try{navigator.clipboard.writeText(t).then(function(){x.textContent="Copied"})}catch(e){x.textContent="Copy by hand"}};b.appendChild(x)}
+function copy(b,t){var x=el("button","btn alt sm","Copy answer");x.type="button";x.onclick=function(){mmCopy(t,x,"Copy answer")};b.appendChild(x)}
 function go(text){text=(text||"").trim();if(!text||busy)return;
   bubble("u",text);q.value="";
-  if(!sample){bubble("a","AI is not available right now. Reload the page and allow AI access when asked, then send your question again.");return}
   busy=true;send.disabled=true;send.textContent="Thinking…";
   var msgs=hist.slice(-8).map(function(m){return{role:m.role,content:m.content}});
   msgs.push({role:"user",content:INS+"\n\n"+prof()+"Question: "+text});
   var out=bubble("a","…");
-  sample(msgs,{cache:false,onText:function(r){out.textContent=r.text;chat.scrollTop=chat.scrollHeight}}).then(function(r){
-    out.textContent=r.text;hist.push({role:"user",content:text},{role:"assistant",content:r.text});copy(out,r.text)
-  }).catch(function(e){
-    var c=e&&e.code;out.textContent=c==="not_granted"?"AI access was not allowed. Allow it when asked, then send again.":c==="rate_limited"?"Too many questions in a short time. Wait a minute and try again.":"Something went wrong. Please try again.";
+  window.mmAI(msgs,function(t){out.textContent=t;chat.scrollTop=chat.scrollHeight}).then(function(t){
+    out.textContent=t;hist.push({role:"user",content:text},{role:"assistant",content:t});copy(out,t)
+  }).catch(function(){
+    out.textContent=window.mmAIMsg();
   }).then(function(){busy=false;send.disabled=false;send.textContent="Send"})}
-Q.forEach(function(t){var b=el("button","chip",t);b.onclick=function(){go(t)};$("#qs").appendChild(b)});
+Q.forEach(function(t){var b=el("button","chip",t);b.type="button";b.onclick=function(){go(t)};$("#qs").appendChild(b)});
 send.onclick=function(){go(q.value)};
 q.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();go(q.value)}});
 $("#clr").onclick=function(){hist=[];chat.replaceChildren(el("div","m a","Chat cleared. What would you like to ask?"))};
@@ -525,30 +1335,26 @@ $("#clr").onclick=function(){hist=[];chat.replaceChildren(el("div","m a","Chat c
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},p=$("#aip"),b=$("#aib");
-function open(o){p.hidden=!o;b.setAttribute("aria-expanded",o);if(o){$("#thp").hidden=true;$("#thb").setAttribute("aria-expanded","false");setTimeout(function(){$("#q").focus()},50)}}
+function open(o){var was=!p.hidden;p.hidden=!o;b.setAttribute("aria-expanded",o);
+  if(o){$("#thp").hidden=true;$("#thb").setAttribute("aria-expanded","false");setTimeout(function(){$("#q").focus()},50)}
+  else if(was){b.focus()}}
 b.onclick=function(e){e.stopPropagation();open(p.hidden)};
 $("#aix").onclick=function(){open(false)};
 $("#thb").addEventListener("click",function(){p.hidden=true;b.setAttribute("aria-expanded","false")});
-var n=$("#nava");if(n)n.onclick=function(e){e.preventDefault();open(true)};
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden)open(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden&&$("#aikey-dlg").hidden)open(false)});
 })();
 </script>
 <script>
 (function(){
-var $=function(s){return document.querySelector(s)};
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
-/* Optional: set SRC to a track file (data: URI). With no SRC, a built-in original coin-chime loop plays. */
-var SRC="";
-var NAME=SRC?"Coin Melodies":"Coin Chimes",SUB=SRC?"Five Energies":"Built-in loop";
-var a=new Audio();a.loop=true;a.volume=.6;if(SRC)a.src=SRC;
-var on=true,playing=false;try{on=localStorage.getItem("mm-music")!=="off"}catch(e){}
+var el=window.mmEl;
+var NAME="Coin Chimes",SUB="Built-in loop";
+var on=mmStore.get("mm-music")==="on",playing=false,supported=true;
 var m=el("div");m.id="mus";m.setAttribute("role","group");m.setAttribute("aria-label","Background music");
 var eq=el("span","eq");eq.setAttribute("aria-hidden","true");for(var i=0;i<3;i++)eq.appendChild(el("i"));
 var tx=el("div"),t1=el("b","",NAME),t2=el("small","",SUB);tx.appendChild(t1);tx.appendChild(t2);
-var tb=el("button","btn alt sm");
+var tb=el("button","btn alt sm");tb.type="button";
 m.appendChild(eq);m.appendChild(tx);m.appendChild(tb);document.body.appendChild(m);
 function ui(p,msg){playing=p;m.classList.toggle("on",p);tb.textContent=on?"Music: On":"Music: Off";tb.setAttribute("aria-pressed",on);t2.textContent=msg||SUB}
-/* built-in synth */
 var ctx=null,master=null,timer=null,step=0,nxt=0;
 var P=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880,1046.5],seq=[4,6,7,6,5,6,4,2,4,6,7,9,8,7,6,4],bass=[130.81,98,110,98];
 function tone(f,t,d,v,ty){var o=ctx.createOscillator(),g=ctx.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
@@ -556,17 +1362,309 @@ function sched(){while(nxt<ctx.currentTime+.4){var s=step%16,f=P[seq[s]];tone(f,
   if(s%4===0)tone(bass[(step/4|0)%4],nxt,1.1,.12,"triangle");
   if(s===15){tone(1975.5,nxt+.15,.15,.05,"sine");tone(2637,nxt+.24,.35,.05,"sine")}
   step++;nxt+=.3}}
-function synth(){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(!master){master=ctx.createGain();master.gain.value=.6;master.connect(ctx.destination)}}catch(e){ui(false,"Audio not supported here");return}
+function synth(){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(!master){master=ctx.createGain();master.gain.value=.6;master.connect(ctx.destination)}}catch(e){supported=false;ui(false,"Audio not supported here");return}
   ctx.resume().then(function(){if(ctx.state==="running"){if(!timer){nxt=ctx.currentTime+.05;timer=setInterval(sched,100)}ui(true)}else ui(false,"Tap anywhere to play")}).catch(function(){ui(false,"Tap anywhere to play")})}
-function start(){if(SRC){var r=a.play();if(r&&r.then)r.then(function(){ui(true)}).catch(function(){ui(false,"Tap anywhere to play")});else ui(true)}else synth()}
-function stop(){a.pause();if(timer){clearInterval(timer);timer=null}if(ctx&&ctx.state==="running")ctx.suspend();ui(false)}
+function start(){synth()}
+function stop(){if(timer){clearInterval(timer);timer=null}if(ctx&&ctx.state==="running")ctx.suspend();ui(false)}
 function inApp(){return document.body.classList.contains("in")}
-tb.onclick=function(){if(on&&!playing){start();return}on=!on;try{localStorage.setItem("mm-music",on?"on":"off")}catch(x){}on?start():stop()};
-document.addEventListener("pointerdown",function(e){if(on&&!playing&&inApp()&&!m.contains(e.target))start()},{passive:true});
-function sync(){if(inApp()){if(on)start();else ui(false)}else{stop();a.currentTime=0}}
+tb.onclick=function(){if(on&&!playing&&supported){start();return}on=!on;mmStore.set("mm-music",on?"on":"off");on?start():stop()};
+document.addEventListener("pointerdown",function(e){if(on&&!playing&&supported&&inApp()&&!m.contains(e.target))start()},{passive:true});
+var wasIn=false;
+function sync(){var curIn=inApp();if(curIn===wasIn)return;wasIn=curIn;if(curIn){if(on)start();else ui(false)}else{stop()}}
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["class"]});
 ui(false);sync();
 document.addEventListener("visibilitychange",function(){if(document.hidden){if(playing)stop()}else if(on&&inApp())start()});
+})();
+</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var el=window.mmEl;
+function T(t,d,f,a,r){return{t:t,d:d,f:f,a:a,r:r}}
+var G={mgr:["#1E4FD8","#4B3FD6"],dig:["#0F7A6B","#1E4FD8"],soc:["#C2255C","#7B3FE4"],cop:["#B45309","#BE185D"],brand:["#5B21B6","#0F766E"],free:["#0F766E","#15803D"]};
+var DEF=["Why do my posts get no response?","What does a freelance social media manager cost?","How much should a local shop spend on Instagram ads?","How do I handle a bad online review?","My sales dropped this month. What should I check?","Which festival offers work for small shops?"];
+var R={
+"Marketing manager":{k:"mgr",e:"🧭",n:"Command Centre",sub:"Plan the quarter, set KPIs and brief your team.",
+ tiles:[["Set the target","Pick two or three goals for the quarter and one number for each."],["Watch the scorecard","Check reach, leads and sales every week, not once a month."],["Brief the team","Give each person one clear task and a deadline."]],
+ q:["How do I set realistic marketing KPIs?","How should I split a small budget across channels?","How do I report marketing results to my boss?"],
+ tools:[T("Quarter plan","A month-by-month plan from your goal and budget.",[["goal","Main goal","200 new customers"],["budget","Quarterly budget (₹)","60000"],["team","Team size","3"]],"Make a 3-month marketing plan. Items: Month 1, Month 2, Month 3, and Risks to watch."),
+  T("KPI scorecard","Numbers to track every week.",[["ch","Channels you use","Instagram, WhatsApp, Google"],["goal","Main goal","More repeat orders"]],"List 6 KPIs. Title is the KPI; body gives a sample target, how to measure it and how often to check."),
+  T("Team brief","Tasks and deadlines for your team.",[["camp","Campaign","Diwali sale"],["days","Days until launch","14"],["team","Roles on the team","designer, writer, ads"]],"Write a team brief. One item per team role with its tasks and deadline, plus one item called Launch checklist.")]},
+"Digital marketer":{k:"dig",e:"📈",n:"Growth Lab",sub:"Set up paid ads, find keywords and run tests that lift results.",
+ tiles:[["Start small","Test with a small budget before you scale any channel."],["Track every click","Set up tracking first so you know what each rupee did."],["Test one thing","Change one element at a time so you can learn from it."]],
+ q:["How much budget do I need to test Google or Meta ads?","Why are my ads getting clicks but no sales?","What should I A/B test first?"],
+ tools:[T("Ad campaign setup","Channel split, audiences and ad angles.",[["prod","Product or service","Eggless cakes"],["aud","Target audience","Women 25-40 in Bengaluru"],["budget","Monthly ad budget (₹)","10000"]],"Plan a paid ads setup. Items: Budget split by channel, three audience targets, three ad angles, and tracking to set up."),
+  T("Keyword ideas","Search terms people use.",[["topic","Topic","custom birthday cakes"],["city","City","Bengaluru"]],"Give 8 search keywords. Title is the keyword; body gives the intent (buy, compare or learn) and a content idea."),
+  T("A/B tests","Experiments to improve results.",[["asset","What to test","landing page headline"],["metric","Metric to improve","enquiries"]],"Give 5 A/B tests. Title is the test; body gives the hypothesis, what to change and how long to run it.")]},
+"Social media manager":{k:"soc",e:"📱",n:"Content Studio",sub:"Plan a month of posts, write captions and pick hashtags and timing.",
+ tiles:[["Plan ahead","Fill the calendar for the month so daily posting is easy."],["Mix your content","Balance offers with stories, tips and customer photos."],["Reply fast","Answer comments and messages the same day."]],
+ q:["How often should a small brand post?","How do I grow Instagram followers locally?","How do I handle negative comments?"],
+ tools:[T("Content calendar","30 days of post ideas.",[["brand","Brand","Asha's Home Bakery"],["plat","Platforms","Instagram, WhatsApp"],["themes","Themes","new cakes, behind the scenes, offers"]],"Make a 30-day content calendar. Four items, Week 1 to Week 4, each listing 7 post ideas with day and format."),
+  T("Caption pack","Captions for one post.",[["idea","Post idea","new mango cake launch"],["tone","Tone","fun and friendly"]],"Write 5 caption options with emojis and a call to action. Title is the style; body is the caption."),
+  T("Hashtags and timing","Tags and times to try.",[["niche","Niche","home bakery"],["city","City","Bengaluru"]],"Give 3 hashtag sets (niche, local, broader) and posting time suggestions. Say times are estimates to test.")]},
+"Content creator or copywriter":{k:"cop",e:"✍️",n:"Writer’s Desk",sub:"Hooks, ad copy and email subject lines, written in the voice you need.",
+ tiles:[["Hook first","The first line decides whether anyone reads the rest."],["One idea per piece","Each post, ad or email should make one clear point."],["End with an action","Tell the reader exactly what to do next."]],
+ q:["How do I write a headline that gets clicks?","How long should ad copy be?","How do I match a brand’s tone of voice?"],
+ tools:[T("Headlines and hooks","Openers that stop the scroll.",[["topic","Topic","weekend cake offer"],["aud","Audience","busy parents"]],"Write 8 headline and hook options. Title is the type (question, number, bold claim, story, etc.); body is the hook."),
+  T("Ad copy variants","Short, medium and story versions.",[["prod","What you promote","Eggless birthday cakes"],["offer","Offer or angle","Free delivery this weekend"]],"Write 4 ad copy variants (punchy, benefit-led, story-led, urgency). Title is the angle; body is the copy with CTA."),
+  T("Email subject lines","Subjects and preview text.",[["goal","Email goal","Win back past buyers"],["brand","Brand","Asha's Home Bakery"]],"Write 6 email subject lines with preview text. Title is the subject line; body is the preview text and when to send.")]},
+"Brand or product marketer":{k:"brand",e:"🎯",n:"Positioning Studio",sub:"Define your edge, map buyer personas and plan product launches.",
+ tiles:[["Own one clear edge","Give customers a specific reason to pick you over cheaper rivals."],["Know your buyer","Target high-intent segments instead of marketing to everyone."],["Stage the launch","Build teaser, launch day and follow-up momentum."]],
+ q:["How do I position a local brand against cheaper rivals?","What makes a strong 7-day product launch plan?","How do I build buyer personas?"],
+ tools:[T("Value proposition","Clear positioning statement & angles.",[["prod","Product or service","Cold-pressed cooking oils"],["edge","What makes it better","100% wood-pressed, lab-tested purity"]],"Create a positioning kit. Items: One-line value proposition, 3 differentiators, and objection responses."),
+  T("Buyer personas","3 high-fit customer profiles.",[["prod","Product","Specialty coffee beans"],["price","Price range","₹450–₹900"]],"Create 3 detailed buyer personas. Title is persona name; body covers pain points, buying triggers and best channels."),
+  T("Launch roadmap","Teaser, launch & post-launch rollout.",[["item","New product","Festive gift hamper"],["date","Launch window","Next Friday"]],"Build a 3-phase launch plan. Items: Pre-launch teaser, Launch day push, and Post-launch social proof.")]},
+"Freelance marketer":{k:"free",e:"💼",n:"Client Desk",sub:"Create proposals, scope retainers and deliver fast campaign packs.",
+ tiles:[["Package your value","Sell clear monthly deliverables instead of vague hours."],["Onboard fast","Turn a short client intake into a 30-day roadmap."],["Show weekly wins","Send simple reach, click and order summaries every Friday."]],
+ q:["What should I charge a small business monthly?","How do I structure a 1-page marketing proposal?","How do I prove ROI on a small budget?"],
+ tools:[T("Client proposal","1-page scope, deliverables & pricing.",[["client","Client business","Local fitness studio"],["goal","Client goal","30 new trial signups"]],"Draft a 1-page marketing proposal. Items: Client goal, Monthly deliverables, Timeline, and Pricing tiers in ₹.",1),
+  T("30-day client sprint","Quick-win roadmap for month 1.",[["niche","Client niche","Dental clinic"],["budget","Ad budget (₹)","8000"]],"Outline a 30-day onboarding sprint. Items: Week 1 audit & setup, Week 2 content launch, Week 3 lead offers, Week 4 review."),
+  T("Friday client update","Clean weekly progress report.",[["wins","This week's wins","420 clicks, 18 enquiries"],["next","Next week's focus","Retargeting offer"]],"Write a concise client update message. Items: Key highlights, Numbers summary, and Next week's action items.")]}
+};
+
+/* Smart fallback when neither /api/ai nor browser Gemini key is available */
+var baseAI=window.mmAI;
+window.mmAI=function(msgs,onText){
+  return baseAI(msgs,onText).catch(function(err){
+    var prompt=(msgs[msgs.length-1]&&msgs[msgs.length-1].content)||"";
+    if(prompt.indexOf("Return ONLY JSON")!==-1)throw err;
+    var q=prompt.split("Question:").pop().trim().toLowerCase();
+    var p=mmUserData.load().profile||{};
+    var biz=p.name||"your business";
+    var reply="";
+    if(/\b(review|complaint|negative|bad)\b/.test(q)){
+      reply="How to handle a bad review for "+biz+":\n- Reply calmly within 24 hours, thank them for the feedback, and apologize for the poor experience.\n- Move the details offline (WhatsApp/phone) to fix the order or offer a replacement.\n- Ask happy regulars to leave honest reviews so recent feedback stays balanced.";
+    }else if(/\b(festival|diwali|holi|pongal|onam|seasonal|offer)\b/.test(q)){
+      reply="Festival offers that work for small shops like "+biz+":\n- Launch a limited-edition festive combo or gift box 5–7 days before the festival.\n- Offer a free small add-on on pre-orders booked 48 hours early so you manage stock.\n- Send a direct WhatsApp status + broadcast to repeat buyers first.";
+    }else if(/\b(drop|dropped|sales|decline|slow|weekday)\b/.test(q)){
+      reply="When sales dip at "+biz+", check three things in order:\n- Reach: Did you post fewer Reels/statuses this week?\n- Enquiries: Are prices and how-to-order links clear in every post?\n- Conversion: Reply to DMs/WhatsApp within 30 minutes and test a weekday-only bundle.";
+    }else if(/\b(follower|grow|response|engagement)\b/.test(q)){
+      reply="To grow engaged followers for "+biz+":\n- Post 3 short behind-the-scenes Reels a week showing your product in action.\n- Hook viewers in the first 2 seconds and ask a simple question to spark comments.\n- Share customer reviews on Stories and tag local community pages.";
+    }else if(/\b(budget|cost|charge|ads?|spend|price)\b/.test(q)){
+      reply="Rough market ranges in India (confirm current quotes before spending):\n- Local Instagram/Meta ad tests: ₹150–₹500/day targeting a 3–5 km radius.\n- Freelance social media management: ~₹8,000–₹25,000/month based on deliverables.\n- Start with a 5-day ₹1,000 boost on your highest-engaging organic post first.";
+    }else if(/\b(kpi|metric|roi|report)\b/.test(q)){
+      reply="Focus on three core funnel numbers each week:\n- Reach & CTR (aim for 3%+ clicks/profile visits on posts).\n- Enquiry rate (DMs, WhatsApp clicks, or calls generated).\n- Order conversion rate (aim for 15%+ of enquiries turning into paid orders).";
+    }else{
+      reply="Practical next steps for "+biz+":\n- Lead every post with one clear benefit, starting price, and how to order.\n- Follow up with warm enquiries on WhatsApp within 2 hours.\n- Test one time-bound weekend bundle to create urgency without cutting base prices.";
+    }
+    reply+="\n\n[Offline smart advice — connect a Gemini key in 🔑 AI for live responses]";
+    if(onText)onText(reply);
+    return reply;
+  });
+};
+
+function prof(){return window.mmBizContext(false)}
+function setQuestions(list){
+  var qs=$("#qs"),q=$("#q"),s=$("#send");
+  if(!qs||!q||!s)return;
+  qs.replaceChildren();
+  list.forEach(function(qText){
+    var b=el("button","chip",qText);b.type="button";
+    b.onclick=function(){q.value=qText;s.click()};
+    qs.appendChild(b);
+  });
+}
+
+function renderWorkspace(){
+  var isIn=document.body.classList.contains("in");
+  var ss=mmUserEmail(),users={};
+  try{users=JSON.parse(mmStore.get("mm-users")||"{}")}catch(e){}
+  var u=isIn&&ss&&users[ss],role=u&&u.role,cfg=role&&R[role];
+  var ws=$("#ws"),navws=$("#navws"),hero=$(".hero"),toolH2=$("#tool h2");
+  if(hero)hero.hidden=!!cfg;
+  if(toolH2)toolH2.textContent=cfg?"Full campaign builder":"Try it, step by step";
+  if(!cfg){
+    ws.hidden=true;
+    if(navws)navws.style.display="none";
+    setQuestions(DEF);
+    return;
+  }
+
+  ws.hidden=false;
+  if(navws)navws.style.display="";
+  var who=$("#who");if(who&&u){who.textContent="Hi, "+u.name.split(" ")[0];who.title=u.name.split(" ")[0]+" · "+role}
+  var grad=G[cfg.k]||["#3E8BFF","#2468E8"];
+  var wrap=ws.querySelector(".wrap");
+  wrap.replaceChildren();
+
+  var banner=el("div","rb");
+  banner.style.background="linear-gradient(135deg,"+grad[0]+","+grad[1]+")";
+  banner.appendChild(el("div","em",cfg.e));
+  banner.appendChild(el("small","",role));
+  banner.appendChild(el("h1","",cfg.n));
+  banner.appendChild(el("p","",cfg.sub));
+  wrap.appendChild(banner);
+
+  var grid=el("div","three");
+  cfg.tiles.forEach(function(tile){
+    var c=el("div","card");
+    c.appendChild(el("h3","",tile[0]));
+    c.appendChild(el("p","",tile[1]));
+    grid.appendChild(c);
+  });
+  wrap.appendChild(grid);
+
+  var toolBox=el("div","card");
+  toolBox.style.marginTop="18px";
+  var th=el("h2","","Your tools");th.style.fontSize="1.6rem";
+  toolBox.appendChild(th);
+  var chips=el("div","chips");chips.setAttribute("role","tablist");chips.setAttribute("aria-label","Role tools");
+  var panel=el("div");panel.id="ws-panel";panel.setAttribute("role","tabpanel");
+  var formArea=el("div"),outArea=el("div","out");
+  panel.appendChild(formArea);panel.appendChild(outArea);
+
+  function showTool(idx){
+    Array.from(chips.children).forEach(function(b,k){
+      b.setAttribute("aria-selected",k===idx);b.tabIndex=k===idx?0:-1;
+    });
+    panel.setAttribute("aria-labelledby","ws-tab-"+idx);
+    var tool=cfg.tools[idx];
+    formArea.replaceChildren();
+    outArea.replaceChildren();
+    var pDesc=el("p","",tool.d);pDesc.style.color="var(--muted)";
+    formArea.appendChild(pDesc);
+    var fGrid=el("div","grid");
+    var inputs={};
+    tool.f.forEach(function(field){
+      var box=el("div");
+      var lbl=el("label","",field[1]);lbl.setAttribute("for","rt-"+field[0]);
+      var inp=el("input");inp.id="rt-"+field[0];inp.placeholder="Example: "+field[2];
+      box.appendChild(lbl);box.appendChild(inp);fGrid.appendChild(box);
+      inputs[field[0]]={el:inp,def:field[2],label:field[1]};
+    });
+    formArea.appendChild(fGrid);
+
+    var runBtn=el("button","btn","Generate "+tool.t.toLowerCase());
+    runBtn.type="button";runBtn.style.marginTop="14px";
+    var runTool=function(){
+      var summary=Object.keys(inputs).map(function(k){
+        var v=inputs[k].el.value.trim()||inputs[k].def;
+        return inputs[k].label+": "+v;
+      }).join(". ");
+      var L=($("#tool-lang")&&$("#tool-lang").value)||"English";
+      runBtn.disabled=true;var old=runBtn.textContent;runBtn.textContent="Working…";
+      var prompt="Role: "+role+". "+prof()+"Language: "+L+". "+summary+". "+tool.a+' Return ONLY JSON: {"items":[{"title":"","body":""}]}';
+      window.mmAI([{role:"user",content:prompt}]).then(function(txt){
+        var parsed=window.mmParseJSON(txt);
+        if(!parsed||!Array.isArray(parsed.items)||!parsed.items.length)throw new Error("fallback");
+        return{items:parsed.items,ai:true};
+      }).catch(function(err){
+        if(!window.__aiErr)window.__aiErr=(err&&err.code)||"ai";
+        return{
+          items:[
+            {title:tool.t+" — Core Focus",body:"Tailored for "+summary+". Prioritize clear messaging, direct calls to action, and weekly tracking."},
+            {title:"Immediate Action Step",body:"Launch a 7-day test using your primary channel, track clicks and enquiries, and double down on the top performer."},
+            {title:"Pro Tip for "+role,body:"Keep assets modular so you can reuse winning hooks across Instagram, WhatsApp, and email."}
+          ],
+          ai:false
+        };
+      }).then(function(res){
+        runBtn.disabled=false;runBtn.textContent=old;
+        outArea.replaceChildren();
+        res.items.forEach(function(item){
+          var card=el("div","card");
+          card.appendChild(el("h3","",item.title||""));
+          card.appendChild(el("p","",item.body||""));
+          var cpBtn=el("button","btn alt sm","Copy");cpBtn.type="button";
+          cpBtn.onclick=function(){mmCopy((item.title||"")+"\n"+(item.body||""),cpBtn,"Copy")};
+          card.appendChild(cpBtn);
+          outArea.appendChild(card);
+        });
+        var note=el("div","msg");
+        note.appendChild(el("span","",res.ai?"Written by live AI. Edit before you use it."+(tool.r?" Prices are rough estimates, so adjust them to your market.":""):window.mmAIMsg()+" Showing dynamic drafts."));
+        if(!res.ai){
+          var rb=el("button","btn alt sm","Retry AI");rb.type="button";rb.onclick=runTool;
+          note.appendChild(rb);
+        }
+        outArea.appendChild(note);
+        if(window.mmSaveCampaignItem){
+          window.mmSaveCampaignItem("role",cfg.n+" — "+tool.t,(res.items[0]&&res.items[0].title)||tool.d,res.items.map(function(x){return (x.title||"")+": "+(x.body||"")}),"Instagram & WhatsApp");
+        }
+      });
+    };
+    runBtn.onclick=runTool;
+    formArea.appendChild(runBtn);
+  }
+
+  cfg.tools.forEach(function(tool,i){
+    var b=el("button","chip",tool.t);b.type="button";b.id="ws-tab-"+i;b.setAttribute("role","tab");b.setAttribute("aria-controls","ws-panel");
+    b.onclick=function(){showTool(i)};
+    chips.appendChild(b);
+  });
+  chips.addEventListener("keydown",function(e){
+    var tabs=Array.from(chips.children),n=tabs.indexOf(document.activeElement);
+    if(n<0)return;
+    var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
+    if(!d)return;
+    e.preventDefault();var t=(n+d+tabs.length)%tabs.length;showTool(t);tabs[t].focus();
+  });
+  toolBox.appendChild(chips);
+  toolBox.appendChild(panel);
+  wrap.appendChild(toolBox);
+  showTool(0);
+
+  if(cfg.q)setQuestions(cfg.q.concat(DEF.slice(0,2)));
+}
+
+var lastInState=document.body.classList.contains("in");
+new MutationObserver(function(){
+  var curIn=document.body.classList.contains("in");
+  if(curIn!==lastInState){lastInState=curIn;renderWorkspace();}
+}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+renderWorkspace();
+})();
+</script>
+<script>
+/* In-browser self-tests: open the page with #tests or press "Run self-tests". */
+(function(){
+var $=function(s){return document.querySelector(s)};
+function setRow(i,v){var inp=document.querySelectorAll("#rows tr")[i].querySelectorAll("input");v.forEach(function(x,k){inp[k].value=x})}
+function clearRows(){document.querySelectorAll("#rows input").forEach(function(i){i.value=""})}
+function snapRows(){return Array.prototype.map.call(document.querySelectorAll("#rows input"),function(i){return i.value})}
+function restoreRows(vals){document.querySelectorAll("#rows input").forEach(function(i,k){i.value=vals[k]||""})}
+function validation(){$("#g4").click();var m=$("#o4 .msg.warn");return m?m.textContent:""}
+function withRowsSnapshot(fn){
+  var prevVals=snapRows(),o4=$("#o4"),prevOut=Array.prototype.slice.call(o4.childNodes);
+  try{return fn()}finally{restoreRows(prevVals);o4.replaceChildren.apply(o4,prevOut)}
+}
+var T=[
+["parseJSON: fenced JSON",function(){return mmParseJSON('```json\n{"a":1}\n```').a===1}],
+["parseJSON: JSON inside prose",function(){return mmParseJSON('Sure! {"a":2} done').a===2}],
+["parseJSON: rejects garbage",function(){try{mmParseJSON("no json");return false}catch(e){return true}}],
+["storage: safe round trip",function(){mmStore.set("mm-t","1");var ok=mmStore.get("mm-t")==="1";mmStore.del("mm-t");return ok&&mmStore.get("mm-t")===null}],
+["user data: isolated per email",function(){mmUserData.save({profile:{name:"A"}},"a@t.io");mmUserData.save({profile:{name:"B"}},"b@t.io");var ok=mmUserData.load("a@t.io").profile.name==="A"&&mmUserData.load("b@t.io").profile.name==="B";mmStore.del("mm-data:a@t.io");mmStore.del("mm-data:b@t.io");return ok}],
+["funnel: clicks above reach rejected",function(){return withRowsSnapshot(function(){clearRows();setRow(0,[10,20,0,0]);return/Clicks.*cannot exceed reach/.test(validation())})}],
+["funnel: enquiries above reach rejected",function(){return withRowsSnapshot(function(){clearRows();setRow(0,[10,5,20,0]);return/Enquiries.*cannot exceed reach/.test(validation())})}],
+["funnel: orders above clicks and enquiries rejected",function(){return withRowsSnapshot(function(){clearRows();setRow(0,[100,10,10,50]);return/Orders.*cannot exceed/.test(validation())})}],
+["funnel: negative numbers rejected",function(){return withRowsSnapshot(function(){clearRows();setRow(0,[100,-5,0,0]);return/whole numbers|negative|invalid/i.test(validation())})}],
+["funnel: decimal numbers rejected",function(){return withRowsSnapshot(function(){clearRows();setRow(0,[100,12.5,0,0]);return/whole numbers/i.test(validation())})}],
+["auth: password policy",function(){return mmAuth.passwordOK("longpass1")&&!mmAuth.passwordOK("password123")&&!mmAuth.passwordOK("12345678")&&!mmAuth.passwordOK("short1")}],
+["auth: lockout after 5 failures",function(){mmAuth.reset();for(var i=0;i<5;i++)mmAuth.fail();var r=mmAuth.lockLeft()>0;mmAuth.reset();return r&&mmAuth.lockLeft()===0}],
+["auth: idle session expires",function(){var e=mmSess.get("mm-session"),t=mmSess.get("mm-ts");mmSess.set("mm-session","x@y.io");mmSess.set("mm-ts","1");var r=mmUserEmail()==="";if(e){mmSess.set("mm-session",e);mmSess.set("mm-ts",t||String(Date.now()))}else{mmSess.del("mm-session");mmSess.del("mm-ts")}return r}],
+["helper: mmBizContext formats saved profile",function(){mmUserData.save({profile:{name:"TestShop",type:"Café",city:"Pune",product:"Tea",lang:"English",budget:"1000"}},"__ctx@t.io");var r=/TestShop.*Tea/.test(mmBizContext(true,"__ctx@t.io"));mmStore.del("mm-data:__ctx@t.io");return r}],
+["a11y: page has non-empty title",function(){return document.title.trim().length>0}],
+["a11y: every input has a label",function(){return Array.prototype.every.call(document.querySelectorAll("input,select,textarea"),function(e){return e.labels&&e.labels.length||e.getAttribute("aria-label")||e.type==="hidden"})}],
+["a11y: every button has a name",function(){return Array.prototype.every.call(document.querySelectorAll("button"),function(b){return(b.textContent.trim()||b.getAttribute("aria-label"))})}],
+["a11y: tabs expose aria-selected",function(){return document.querySelectorAll('#chips [role=tab][aria-selected]').length===5}],
+["a11y: auth tabs expose aria-controls",function(){return document.querySelectorAll('#auth-tabs [role=tab][aria-controls]').length===2&&document.querySelectorAll('[role=tabpanel]').length>=7}],
+["a11y: table headers declare scope",function(){return Array.prototype.every.call(document.querySelectorAll("th"),function(th){return(th.scope==="col"||th.scope==="row")&&th.textContent.trim().length>0})}],
+["a11y: AI modal exposes aria-modal",function(){var d=$("#aikey-dlg");return!!(d&&d.getAttribute("role")==="dialog"&&d.getAttribute("aria-modal")==="true"&&$("#aikey-x").getAttribute("aria-label"))}],
+["security: no inline event handlers in markup",function(){return!/<[a-z][^>]*\son[a-z]+=/i.test(document.documentElement.outerHTML.replace(/<script[\s\S]*?<\/script>/gi,""))}],
+["security: CSP meta present",function(){return!!document.querySelector('meta[http-equiv="Content-Security-Policy"]')}]
+];
+window.mmRunTests=function(){
+  var res=T.map(function(t){var ok=false;try{ok=!!t[1]()}catch(e){}return[t[0],ok]});
+  var pass=res.filter(function(r){return r[1]}).length;
+  var old=$("#testbox");if(old)old.remove();
+  var box=mmEl("div","card","");box.id="testbox";box.setAttribute("role","dialog");box.setAttribute("aria-label","Self-test results");
+  var pre=mmEl("pre","",pass+"/"+res.length+" tests passed\n\n"+res.map(function(r){return(r[1]?"PASS  ":"FAIL  ")+r[0]}).join("\n"));
+  var x=mmEl("button","btn alt sm","Close");x.type="button";x.onclick=function(){box.remove()};
+  box.appendChild(pre);box.appendChild(x);document.body.appendChild(box);
+  console.table(res.map(function(r){return{test:r[0],pass:r[1]}}));
+  return{passed:pass,total:res.length};
+};
+$("#run-tests").onclick=window.mmRunTests;
+if(location.hash==="#tests")setTimeout(window.mmRunTests,300);
 })();
 </script>
 </body>
